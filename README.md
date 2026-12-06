@@ -2,7 +2,9 @@
 
 ## Una base de datos unificada para las comunidades de Chile
 
-Community Match reúne en una sola base información sobre las comunas de Chile que hoy está dispersa entre distintas fuentes. La propuesta es que las propias comunidades gestionen sus datos locales. Municipios, clubes y organizaciones podrían incorporar cifras recientes, corregir registros y señalar de dónde viene cada dato y a qué fecha corresponde. Así, si cambia una necesidad en la comuna, quienes la conocen de primera mano podrían actualizarla y quienes consulten la base sabrían qué tan reciente es la información.
+Community Match reúne en una sola base datos sobre las comunas de Chile que hoy están dispersos entre distintas fuentes. La plataforma contempla **256 vectores de información** en áreas como población, salud, educación, deporte y actividad económica. Cada vector describe un aspecto concreto de una comuna, como la cantidad de personas mayores que viven en ella o la cantidad de deportistas inscritos en sus clubes.
+
+La propuesta es que cada comunidad pueda mantener sus cifras al día. Municipios, clubes y organizaciones podrían actualizar el dato de su comuna cuando dispongan de información más reciente, indicando la fuente y la fecha. Así, una empresa o un equipo de investigación podría comparar comunas y saber de cuándo es cada cifra.
 
 ## Qué busca COMMUNITY-IA
 
