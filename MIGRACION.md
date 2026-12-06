@@ -99,3 +99,32 @@ Reserva espacio para las partes, el ZIP y unos 4,2 GiB de datos extraídos. Para
 En la migración pasaron **36 pruebas**. La base restaurada superó `integrity_check` y `foreign_key_check`. Se probó el arranque con `Montar.cmd` desde un clon descargado de GitHub, incluidos el HTML, cinco recursos estáticos y el POST real de Smart Match. Para «Quiero instalar una cancha de tenis descubierta de noviembre a febrero fuera de Santiago» se compararon 294 comunas con 15 vectores. El orden observado fue Viña del Mar, Coquimbo, Rancagua, Puerto Montt y Temuco. La muestra corresponde a los datos incluidos en esta revisión.
 
 Django emite dos avisos de despliegue por HSTS y redirección global a HTTPS. El montaje conserva HTTP en loopback para el uso local. El acceso público de la demo depende del túnel HTTPS. La validación del segundo equipo físico y de su cuenta de ngrok corresponde al momento de instalarlo allí.
+
+## 7. Mapa del código y actualización de datos
+
+| Pregunta de mantenimiento | Archivo o comando |
+| --- | --- |
+| ¿Dónde se prepara la instancia aislada? | `preparar_demo.py` copia las piezas de ejecución, aplica las migraciones y recoge los estáticos. En un clon limpio importa la copia UTF-8 comprimida. Si hay una `db.sqlite3` de desarrollo en la raíz, copia sus cuatro tablas territoriales |
+| ¿Qué proceso recibe las peticiones? | `servir_demo.py` inicia Waitress en loopback. `community_match/settings_demo.py` configura Django y limita los hosts y orígenes aceptados |
+| ¿Dónde se arma el plan local? | `community_match/demo_publica.py` reúne el diccionario, el selector y el período. `community_match/ia/selector_local.py` aplica los modelos y `clima.py` interpreta las actividades y los meses |
+| ¿Dónde se comparan las comunas? | `community_match/ia/comparacion.py` resuelve observaciones, puntuaciones, cobertura y desempates. `community_match/views.py` recibe la descripción y permite recalcular el análisis |
+| ¿Dónde se pinta la comparación? | `community_match/templates/index.html` carga la interfaz. `community_match/static/modules.js` presenta pesos, comunas y evidencia |
+| ¿Dónde están las cifras históricas de evaluación? | [Informe de precisión](INFORME_PRECISION_SMART_MATCH.md). La migración ejecutó pruebas de funcionamiento. Las métricas de entrenamiento corresponden a las evaluaciones originales |
+| ¿Qué documentos explican decisiones previas? | [Traspaso del proyecto](TRASPASO.md), [catálogo de vectores](VECTORES_BASE_DE_DATOS.md) y [plan de servidor público](PLAN_SERVIDOR_PUBLICO.md). El plan conserva alternativas que no forman parte de la instalación portátil |
+
+Para reproducir una carga en desarrollo, usa un clon independiente. El siguiente ejemplo está pensado para una base de desarrollo **nueva** y desconectada de PostgreSQL. Abre PowerShell en la raíz de ese clon después de crear el entorno con `Montar.cmd`. Usa otro nombre de archivo si ya existe una base de trabajo.
+
+```powershell
+$env:CM_SQLITE_PATH = Join-Path $PWD 'revision-comunal.sqlite3'
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py loaddata portable/comunas.json.gz
+.\.venv\Scripts\python.exe -m pip install -r requirements-carga.txt
+.\.venv\Scripts\python.exe manage.py cargar_datos_comunales --resumen
+.\.venv\Scripts\python.exe manage.py cargar_datos_comunales --listar
+```
+
+Si tienes configurada `CM_DATABASE_URL` o `DATABASE_URL`, abre primero una terminal sin esa configuración. El cargador acepta los números de las fuentes que quieras actualizar. `manage.py sincronizar_chile_hub` reconstruye la instantánea de chile-hub y necesita conexión a sus fuentes. Para distribuir una nueva copia comunal, exporta desde la base de desarrollo seleccionada y prueba la restauración en una carpeta nueva. El parámetro `-X utf8` evita que las tildes se graben con la codificación regional de Windows.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 manage.py dumpdata community_match.region community_match.comuna community_match.fuente community_match.datocomunal -o portable/comunas.json.gz
+```
