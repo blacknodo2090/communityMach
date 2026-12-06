@@ -4,13 +4,13 @@
 
 Community Match reúne en una sola base datos sobre las comunas de Chile que hoy están dispersos entre distintas fuentes. La plataforma contempla **256 vectores de información** en áreas como población, salud, educación, deporte y actividad económica. Cada vector describe un aspecto concreto de una comuna, como la cantidad de personas mayores que viven en ella o la cantidad de deportistas inscritos en sus clubes.
 
-La propuesta es que cada comunidad pueda mantener sus cifras al día. Municipios, clubes y organizaciones podrían actualizar el dato de su comuna cuando dispongan de información más reciente, indicando la fuente y la fecha. Así, una empresa o un equipo de investigación podría comparar comunas y saber de cuándo es cada cifra.
+**Cada comuna puede subir la información que considera importante para su territorio.** El municipio y las organizaciones locales pueden aportar datos sobre las necesidades que observan y actualizar las cifras cuando tengan un registro más reciente. Al indicar la fuente y la fecha, ayudan a empresas e investigadores a entender qué ocurre en la comuna y desde cuándo.
 
 ## Qué busca COMMUNITY-IA
 
 COMMUNITY-IA es la herramienta que consulta esa base por ti. Una empresa o un equipo de investigación describe su proyecto y puede ver en qué comunas respondería mejor a una necesidad local, junto con los indicadores que explican la recomendación. Así, una oportunidad fuera de Santiago puede hacerse visible para quienes tienen los recursos o el conocimiento para abordarla.
 
-**Ejemplo desde el municipio (caso ilustrativo).** Somos un municipio y los clubes nos cuentan que faltan espacios para entrenar. En nuestro registro anual contamos 420 deportistas inscritos y 90 personas en lista de espera para usar la única cancha techada. Queremos compartir esas cifras, junto con la fecha y la fuente. Si una empresa busca dónde abrir un centro deportivo, podría ver tanto la participación como la demanda pendiente en nuestra comuna y contrastarlas con las de otras localidades. Si un equipo de investigación estudia el acceso al deporte, esos mismos datos le darían un punto de partida para conversar con los clubes.
+**Ejemplo desde el municipio (caso ilustrativo).** Somos un municipio y los clubes nos cuentan que faltan espacios para entrenar. En nuestro registro anual contamos 420 deportistas inscritos y 90 personas en lista de espera para usar la única cancha techada. Subimos ambas cifras e indicamos que provienen del registro municipal de deportes de ese año. Si una empresa busca dónde abrir un centro deportivo, podría ver tanto la participación como la demanda pendiente en nuestra comuna y contrastarlas con las de otras localidades. Si un equipo de investigación estudia el acceso al deporte, esos mismos datos le darían un punto de partida para conversar con los clubes.
 
 [Guía completa de instalación, respaldo, recuperación y pruebas](MIGRACION.md)
 
