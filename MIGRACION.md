@@ -65,7 +65,7 @@ Get-FileHash -Algorithm SHA256 "$HOME\Desktop\communityMach-fuentes-20261206-093
 tar -xf "$HOME\Desktop\communityMach-fuentes-20261206-093010.zip"
 ```
 
-Para la distribución en GitHub Releases el archivo se divide en 81 partes de hasta 24 MiB. Se requiere el conjunto completo. Con GitHub CLI autenticado en una cuenta que tenga acceso, desde el clon puedes descargar las partes publicadas, reunirlas y verificar el hash. El script avisa si falta una parte y solo entrega el ZIP una vez comprobado.
+Para la distribución en GitHub Releases el archivo se divide en 81 partes de hasta 24 MiB. Al cerrar la migración se verificaron en GitHub las 81 partes por nombre, tamaño y SHA-256 contra el original. También se probó la reconstrucción del ZIP. Se requiere el conjunto completo. Con GitHub CLI autenticado en una cuenta que tenga acceso, desde el clon puedes descargar las partes publicadas, reunirlas y verificar el hash. El script avisa si falta una parte y solo entrega el ZIP una vez comprobado.
 
 ```powershell
 gh release download migracion-2026-12-06 --repo blacknodo2090/communityMach --pattern "fuentes.zip.parte-*" --dir "$env:TEMP\communityMach-fuentes"
