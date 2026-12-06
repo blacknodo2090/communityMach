@@ -96,7 +96,7 @@ Reserva espacio para las partes, el ZIP y unos 4,2 GiB de datos extraídos. Para
 .\.venv\Scripts\python.exe manage.py test
 ```
 
-En la migración pasaron **36 pruebas**. La base restaurada superó `integrity_check` y `foreign_key_check`. Se probó el arranque con `Montar.cmd` desde un clon descargado de GitHub, incluidos el HTML, cinco recursos estáticos y el POST real de Smart Match. Para «Quiero instalar una cancha de tenis descubierta de noviembre a febrero fuera de Santiago» se compararon 294 comunas con 15 vectores. El orden observado fue Viña del Mar, Coquimbo, Rancagua, Puerto Montt y Temuco. La muestra corresponde a los datos incluidos en esta revisión.
+En la migración inicial pasaron 36 pruebas. Tras la limpieza se ejecutaron **37 pruebas**, incluida la regresión del viento medio cuando hay cero días observados. La base restaurada superó `integrity_check` y `foreign_key_check`. Se probó el arranque con `Montar.cmd` desde un clon descargado de GitHub, incluidos el HTML, cinco recursos estáticos y el POST real de Smart Match. Para «Quiero instalar una cancha de tenis descubierta de noviembre a febrero fuera de Santiago» se compararon 294 comunas con 15 vectores. El orden observado fue Viña del Mar, Coquimbo, Rancagua, Puerto Montt y Temuco. La muestra corresponde a los datos incluidos en esta revisión.
 
 Django emite dos avisos de despliegue por HSTS y redirección global a HTTPS. El montaje conserva HTTP en loopback para el uso local. El acceso público de la demo depende del túnel HTTPS. La validación del segundo equipo físico y de su cuenta de ngrok corresponde al momento de instalarlo allí.
 
@@ -128,3 +128,9 @@ Si tienes configurada `CM_DATABASE_URL` o `DATABASE_URL`, abre primero una termi
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 manage.py dumpdata community_match.region community_match.comuna community_match.fuente community_match.datocomunal -o portable/comunas.json.gz
 ```
+
+## 8. Limpieza antes de la entrega
+
+Se retiró el formulario simplificado de la primera demo. La portada y «Comparar comunas» siguen usando la interfaz original. El montaje prepara los archivos en una carpeta temporal del mismo volumen y publica el directorio completo al terminar. Una interrupción controlada limpia los archivos parciales y un destino existente se conserva. Se probaron ambos casos y el recálculo de un ranking ya iniciado.
+
+Los indicadores climáticos de promedio que carecen de días observados se tratan como datos faltantes, para evitar una división por cero. El iniciador de ngrok comprueba los requisitos locales, conserva el log de diagnóstico si falla el arranque y retira el log de una sesión cerrada con éxito.

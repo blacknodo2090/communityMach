@@ -1,6 +1,5 @@
 """Fuentes que publican tablas (Excel o CSV) con una fila por comuna o listados para contar."""
 
-import json
 import re
 
 import pandas as pd

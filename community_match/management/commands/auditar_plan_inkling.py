@@ -5,7 +5,6 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
-from pathlib import Path
 from statistics import mean
 
 from django.core.management.base import BaseCommand, CommandError
