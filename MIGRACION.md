@@ -111,8 +111,7 @@ Django emite dos avisos de despliegue por HSTS y redirección global a HTTPS. El
 | ¿Dónde se arma el plan local? | `community_match/demo_publica.py` reúne el diccionario, el selector y el período. `community_match/ia/selector_local.py` aplica los modelos y `clima.py` interpreta las actividades y los meses |
 | ¿Dónde se comparan las comunas? | `community_match/ia/comparacion.py` resuelve observaciones, puntuaciones, cobertura y desempates. `community_match/views.py` recibe la descripción y permite recalcular el análisis |
 | ¿Dónde se pinta la comparación? | `community_match/templates/index.html` carga la interfaz. `community_match/static/modules.js` presenta pesos, comunas y evidencia |
-| ¿Dónde están las cifras históricas de evaluación? | [Informe de precisión](INFORME_PRECISION_SMART_MATCH.md). La migración ejecutó pruebas de funcionamiento. Las métricas de entrenamiento corresponden a las evaluaciones originales |
-| ¿Qué documentos explican decisiones previas? | [Traspaso del proyecto](TRASPASO.md), [catálogo de vectores](VECTORES_BASE_DE_DATOS.md) y [plan de servidor público](PLAN_SERVIDOR_PUBLICO.md). El plan conserva alternativas que no forman parte de la instalación portátil |
+| ¿Dónde se documentan los indicadores? | [Catálogo de vectores](community_match/ia/VECTORES_BASE_DE_DATOS.md) |
 
 Para reproducir una carga en desarrollo, usa un clon independiente. El siguiente ejemplo está pensado para una base de desarrollo **nueva** y desconectada de PostgreSQL. Abre PowerShell en la raíz de ese clon después de crear el entorno con `Montar.cmd`. Usa otro nombre de archivo si ya existe una base de trabajo.
 

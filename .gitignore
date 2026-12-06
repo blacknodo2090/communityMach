@@ -18,3 +18,15 @@ supabase/.temp/
 .backup-communityMach*/
 *.key
 *.env
+
+# Documentos de trabajo locales
+/INFORME_DSPY_MIPRO.md
+/INFORME_MIPRO_V2.md
+/INFORME_PRECISION_SMART_MATCH.md
+/LEEME.md
+/PLAN_AGENTE_INKLING_LANGSMITH.md
+/PLAN_CODEX_IA.md
+/PLAN_SERVIDOR_PUBLICO.md
+/TRASPASO.md
+/VECTORES_BASE_DE_DATOS.md
+/datos-locales/entrenamiento/auditoria_plan/INFORME.md
