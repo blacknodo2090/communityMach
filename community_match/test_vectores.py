@@ -78,10 +78,10 @@ class VectoresTests(SimpleTestCase):
 
 
     def test_plan_v2_corrige_fuente_repetida_y_conserva_pesos(self):
-        seleccion = [indicadores_v2.VectorProyecto(numero=n, clave=next(iter(claves)), peso=30 if i == 0 else 5,
+        seleccion = [indicadores_v2.VectorProyecto(numero=n, clave=next(k for k,f in claves.items() if f["unidad"] not in {"categoría","fecha","sí/no"}), peso=19 if i == 0 else 9,
                          sentido="mayor", por_que="Favorece el acceso a servicios.")
-                     for i, (n, claves) in enumerate(list(self.dic.items())[:15])]
-        valido = indicadores_v2.PlanProyecto(perfil_resumen="Cuidados", vectores=seleccion)
+                     for i, (n, claves) in enumerate(list(self.dic.items())[:10])]
+        valido = indicadores_v2.PlanComparador(perfil_resumen="Cuidados", vectores=seleccion)
         repetido = valido.model_copy(deep=True)
         repetido.vectores[-1] = repetido.vectores[-2]
         cadena = Mock()
@@ -90,19 +90,19 @@ class VectoresTests(SimpleTestCase):
              patch.object(harness, "crear_modelo") as modelo, \
              patch.object(harness, "cadena_estructurada", return_value=cadena):
             resultado = indicadores_v2.planificar_comparacion("Residencia de adultos mayores")
-        selector.assert_called_once_with("Residencia de adultos mayores", self.dic)
+        selector.assert_not_called()
         import json
-        ejemplos = json.loads(cadena.invoke.call_args.args[0]["ejemplos"])
-        self.assertEqual(sum("prioridades" in e for e in ejemplos), 2)
-        self.assertEqual(sum("vectores" in e for e in ejemplos), 2)
-        propuesta = json.loads(cadena.invoke.call_args.args[0]["propuesta_local"])
-        self.assertEqual(len({v["numero"] for v in propuesta}), 15)
-        self.assertEqual(sum(v["peso"] for v in propuesta), 100)
+        entrada = cadena.invoke.call_args.args[0]
+        catalogo = json.loads(entrada["catalogo"])
+        self.assertEqual(len(catalogo), 387)
+        self.assertEqual(sum(len(f["indicadores"]) for f in catalogo), sum(map(len, self.dic.values())))
+        self.assertTrue(all(i["descripcion"] for f in catalogo for i in f["indicadores"]))
+        self.assertNotIn("propuesta_local", entrada)
         modelo.assert_called_once_with("openai:inkling-2-mini")
         self.assertEqual(cadena.invoke.call_count, 2)
         filas = resultado["recomendaciones"]
-        self.assertEqual(len({f["numero"] for f in filas}), 15)
-        self.assertEqual([f["peso"] for f in filas], [30] + [5] * 14)
+        self.assertEqual(len({f["numero"] for f in filas}), 10)
+        self.assertEqual([f["peso"] for f in filas], [19] + [9] * 9)
 
     def test_refinar_clave_preserva_fuente_peso_y_filtra_claves_ajenas(self):
         import numpy as np

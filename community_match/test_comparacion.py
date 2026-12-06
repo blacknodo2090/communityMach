@@ -24,6 +24,20 @@ class ComparacionTests(TestCase):
             DatoComunal.objects.create(fuente=fuente, comuna=comuna, estado=estado, nivel=nivel,
                 datos={"edad_65_mas_2026": mayores, "poblacion_2026": poblacion, "poblacion_2035": 5000})
 
+    def test_ocho_finalistas_cinco_visibles_y_pesos_sin_redistribuir(self):
+        fuentes = [dict(numero=1, puesto=1, nombre="A", peso=60),
+                   dict(numero=2, puesto=2, nombre="B", peso=40)]
+        criterios = {(n, "x"): dict(sentido="mayor", unidad="u", anio=2025) for n in (1, 2)}
+        nombres = {i: (f"Comuna {i}", "Región") for i in range(10)}
+        meta = {"origen": "Base local"}
+        series = {(1, "x"): [(i, i, meta) for i in nombres],
+                  (2, "x"): [(i, i, meta) for i in nombres if i != 9]}
+        r = comparacion.comparar(fuentes, instantanea=(criterios, series, nombres), pesos_fijos=True)
+        self.assertEqual(len(r["finalistas"]), 8)
+        self.assertEqual([c["id"] for c in r["comunas"]], [c["id"] for c in r["finalistas"][:5]])
+        incompleta = next(c for c in r["finalistas"] if c["id"] == 9)
+        self.assertEqual(incompleta["puntaje"], 60)
+
     def test_evidencia_sentido_empates_ceros_y_cobertura(self):
         r = comparacion.comparar(self.fuentes)
         self.assertEqual([c["nombre"] for c in r["comunas"]], list("DABC"))

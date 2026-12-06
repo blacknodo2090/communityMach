@@ -84,10 +84,9 @@
     const pesoTotal=resultado.recomendaciones.reduce((s,f)=>s+f.peso,0);
     const porcentaje=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1});
     const etiquetaPeso=resultado.ajuste_manual?'Peso ajustado':'Peso IA';
-    const guia='<section class="cm-card sm-prioridades"><h2>Los cinco vectores más importantes</h2>'+
-      '<p class="cm-caption">Ponderación sobre los '+n(resultado.recomendaciones.length)+' vectores del proyecto.</p><ol>'+
-      principales.map((v,i)=>'<li><div class="sm-linea"><strong>Vector '+n(i+1)+' · '+esc(v.indicador || v.nombre)+'</strong><b>'+
-        porcentaje.format(100*v.peso/pesoTotal)+' %</b></div><p>'+esc(v.por_que)+'</p></li>').join('')+'</ol></section>';
+    const guia='<section class="cm-card"><h2>Ponderación de Inkling 2 Mini</h2><div class="cm-table"><table><thead><tr><th>Vector</th><th>Peso</th><th>Favorece</th><th>Por qué importa para el proyecto</th></tr></thead><tbody>'+
+      resultado.recomendaciones.map(v=>'<tr><th scope="row">'+n(v.puesto)+'. '+esc(v.indicador || v.nombre)+'</th><td>'+n(v.peso)+' %</td><td>'+esc(v.indicadores[0]?.sentido||'—')+'</td><td>'+esc(v.por_que)+'</td></tr>').join('')+
+      '</tbody><tfoot><tr><th>Total</th><td>'+n(pesoTotal)+' %</td><td colspan="2"></td></tr></tfoot></table></div></section>';
     function ficha(c){
       const porNumero=new Map(c.vectores.map(v=>[v.numero,v]));
       const resumen=principales.map((v,i)=>{
@@ -116,19 +115,16 @@
     }
     const resultados=r.comunas.length?'<h2>Comunas recomendadas</h2>'+
       (r.aviso?'<p>'+esc(r.aviso)+'</p>':'')+r.comunas.map(ficha).join('')+
-      '<details><summary>Cómo se calculó el orden</summary><p>Se compararon '+n(r.comparadas)+' comunas con '+n(r.indicadores_utilizados)+' indicadores de '+n(r.fuentes_utilizadas.length)+' fuentes.</p><p>Cada indicador recibe de 0 a 100 puntos según la posición de la comuna en el sentido favorable. El puntaje de un vector es el promedio de sus indicadores comparables. Para calcular el porcentaje final, se multiplica cada puntaje por el peso de la IA y se divide la suma por el total de pesos con datos en esa comuna. La cobertura indica qué proporción ponderada de los indicadores cuenta con evidencia. A igual puntaje se prioriza la cobertura y luego el nombre.</p></details>':
+      '<details><summary>Cómo se calculó el orden</summary><p>Se compararon '+n(r.comparadas)+' comunas con '+n(r.indicadores_utilizados)+' indicadores de '+n(r.fuentes_utilizadas.length)+' fuentes.</p><p>Cada indicador recibe de 0 a 100 puntos según la posición de la comuna en el sentido favorable. El puntaje de un vector es el promedio de sus indicadores comparables. Django multiplica cada puntaje por el peso asignado por Inkling y divide la suma por 100. Un indicador sin dato no aporta puntos. De las ocho finalistas se muestran hasta cinco. La cobertura indica qué proporción ponderada de los indicadores cuenta con evidencia. A igual puntaje se prioriza la cobertura y luego el nombre.</p></details>':
       '<h2>Sin comunas comparables</h2><p>Los vectores elegidos no aportan valores comunales cargados con una dirección definida y variación suficiente para calcular un ranking.</p>';
     const lideres=r.lideres.length?'<details class="cm-card cm-gap"><summary>Primer lugar de cada indicador</summary><div class="cm-table" style="overflow-x:auto"><table><thead><tr><th>Fuente e indicador</th><th>Sentido favorable</th><th>Mejor valor</th><th>Comunas en primer lugar</th></tr></thead><tbody>'+
       r.lideres.map(e=>'<tr><td>N° '+n(e.fuente)+' · '+esc(e.clave)+'</td><td>'+esc(e.sentido)+'</td><td>'+esc(String(e.valor))+' '+esc(e.unidad)+'</td><td>'+esc(e.comunas.join(', '))+'</td></tr>').join('')+'</tbody></table></div></details>':'';
-    const motivos=resultado.recomendaciones.map(f=>'<li><strong>'+esc(f.indicador || f.nombre)+'</strong> · '+etiquetaPeso+' '+n(f.peso)+' %<p>'+esc(f.por_que)+'</p>'+
-      '<small>'+(r.fuentes_utilizadas.includes(f.numero)?'Usada en el cálculo':f.estado==='pendiente_de_carga'?'Pendiente de carga':'Sin indicador puntuable')+'</small>'+
-      (f.indicadores.length?'<ul>'+f.indicadores.map(i=>'<li>'+esc(i.clave)+' ('+esc(i.sentido)+') — '+esc(i.por_que)+'</li>').join('')+'</ul>':'')+'</li>').join('');
-    return (resultado.perfil_resumen?'<p class="cm-card">'+esc(resultado.perfil_resumen)+'</p>':'')+guia+'<section class="cm-card sm-ranking">'+resultados+'</section>'+lideres+'<details class="cm-card cm-gap"><summary>Por qué se eligieron los '+n(resultado.recomendaciones.length)+' vectores</summary><ol>'+motivos+'</ol></details>';
+    return (resultado.perfil_resumen?'<p class="cm-card">'+esc(resultado.perfil_resumen)+'</p>':'')+guia+'<section class="cm-card sm-ranking">'+resultados+'</section>'+lideres;
   }
   const iaState={incluirSantiago:false,regiones:[],prioridad:'',pregunta:'',descripcion:'',resultado:null,error:'',cargando:false};
   function match(){
     const st=iaState;
-    root().innerHTML='<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">Inteligencia artificial</div><h1>Smart Match</h1><p>Describe tu proyecto y su público. Inkling 2 Mini consulta ejemplos de proyectos, elige 15 vectores y asigna sus pesos. Verás las cinco comunas con mayor porcentaje de ajuste y los datos que explican su puntaje.</p></header>'+
+    root().innerHTML='<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">Inteligencia artificial</div><h1>Smart Match</h1><p>Describe tu proyecto y su público. Inkling 2 Mini revisa el catálogo completo y pondera los diez vectores más relevantes. Verás las cinco comunas con mayor porcentaje de ajuste y los datos que explican su puntaje.</p></header>'+
       '<form class="cm-card" id="cm-ia-form"><label for="cm-ia-desc">Descripción de tu empresa<textarea rows="7" id="cm-ia-desc" required minlength="30" maxlength="4000" placeholder="Por ejemplo: somos un jardín infantil privado para familias con niños de 0 a 5 años, de ingreso medio, y queremos abrir una sede en una comuna del sur de Chile."></textarea></label>'+
       '<label><input type="checkbox" id="cm-incluir-santiago"> Incluir comunas de la Región Metropolitana de Santiago</label>'+
       '<div class="cm-flex cm-gap"><button class="cm-btn" type="submit" id="cm-ia-go">Comparar comunas</button><span class="cm-caption" id="cm-ia-status" aria-live="polite"></span></div></form><div id="cm-ia-out" class="cm-gap" aria-live="polite"></div><section class="cm-card cm-gap" id="cm-comunas" aria-live="polite"></section></section>';
@@ -146,17 +142,16 @@
       if(!r?.analisis)return;
       out.insertAdjacentHTML('beforeend','<form id="cm-ajustar" class="cm-card"><h2>Revisar esta comparación</h2>'+
         '<label>Regiones (selección múltiple)<select id="cm-regiones" multiple>'+r.regiones_disponibles.map(x=>'<option '+(st.regiones.includes(x)?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+
-        '<label>Dar más importancia a un vector<select id="cm-prioridad"><option value="">Pesos originales</option>'+r.recomendaciones.map(f=>'<option value="'+f.numero+'" '+(String(f.numero)===st.prioridad?'selected':'')+'>'+esc(f.indicador||f.nombre)+'</option>').join('')+'</select></label>'+
         (r.selector_local?'':'<label>Pregunta sobre el resultado<input id="cm-pregunta" maxlength="1000" value="'+esc(st.pregunta)+'"></label>')+
         '<button class="cm-btn" type="submit">Recalcular con los mismos datos</button><p aria-live="polite" id="cm-ajuste-estado"></p></form>');
       $('cm-ajustar').onsubmit=async ev=>{
         ev.preventDefault();if(st.cargando)return;
         st.regiones=Array.from($('cm-regiones').selectedOptions,o=>o.value);
-        st.prioridad=$('cm-prioridad').value;st.pregunta=($('cm-pregunta')?.value||'').trim();
+        st.pregunta=($('cm-pregunta')?.value||'').trim();
         st.cargando=true;$('cm-incluir-santiago').disabled=true;$('cm-ajuste-estado').textContent='Recalculando…';
         try{
           st.resultado=await window.cm.api('/ia/ajustar',{method:'POST',body:{analisis:r.analisis,
-            regiones:st.regiones,prioridad:st.prioridad?Number(st.prioridad):null,pregunta:st.pregunta}});
+            regiones:st.regiones,pregunta:st.pregunta}});
           st.error='';show();
         }catch(e){if($('cm-ajuste-estado'))$('cm-ajuste-estado').textContent=e.message;}
         finally{st.cargando=false;if($('cm-ia-go'))$('cm-ia-go').disabled=false;if($('cm-incluir-santiago'))$('cm-incluir-santiago').disabled=false;}

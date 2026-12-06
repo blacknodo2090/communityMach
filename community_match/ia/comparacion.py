@@ -65,7 +65,7 @@ def cargar_observaciones(fuentes, *, incluir_santiago=False):
     return criterios, dict(series), nombres
 
 
-def comparar(fuentes, *, instantanea=None, regiones=()):
+def comparar(fuentes, *, instantanea=None, regiones=(), pesos_fijos=False):
     criterios, series, nombres = instantanea if instantanea is not None else cargar_observaciones(fuentes)
     permitidas = {cid for cid, (_, region) in nombres.items() if not regiones or region in regiones}
     evidencia = defaultdict(dict)
@@ -102,16 +102,17 @@ def comparar(fuentes, *, instantanea=None, regiones=()):
                 medias[numero] = mean(valores)
                 cobertura += pesos[numero] * Fraction(len(valores), len(pares))
         peso_con_datos = sum(pesos[n] for n in medias)
-        puntos = sum(pesos[n] * media for n, media in medias.items()) / peso_con_datos
+        denominador = total_pesos if pesos_fijos else peso_con_datos
+        puntos = sum(pesos[n] * media for n, media in medias.items()) / denominador
         ranking.append((puntos, cobertura, cid, medias, peso_con_datos))
     ranking.sort(key=lambda t: (-round(t[0], 10), -t[1], nombres[t[2]], t[2]))
     mejores = []
-    for puesto, (puntos, cobertura, cid, medias, peso_con_datos) in enumerate(ranking[:5], 1):
+    for puesto, (puntos, cobertura, cid, medias, peso_con_datos) in enumerate(ranking[:8], 1):
         desglose = []
         for f in fuentes:
             numero = f["numero"]
             media = medias.get(numero)
-            peso_efectivo = 100 * pesos[numero] / peso_con_datos if media is not None else 0
+            peso_efectivo = 100 * pesos[numero] / (total_pesos if pesos_fijos else peso_con_datos) if media is not None else 0
             desglose.append(dict(numero=numero, puesto=f["puesto"], nombre=f["nombre"], peso=pesos[numero],
                 peso_efectivo=peso_efectivo, puntaje=media,
                 aporte=media * peso_efectivo / 100 if media is not None else None))
@@ -120,7 +121,7 @@ def comparar(fuentes, *, instantanea=None, regiones=()):
             evidencia=[dict(criterios[p], **{k:v for k,v in evidencia[cid].get(p, {}).items() if k != "anio"},
                             periodo=evidencia[cid].get(p, {}).get("anio", criterios[p]["anio"]))
                        for pares in activos.values() for p in pares]))
-    return dict(comunas=mejores, lideres=lideres, comparadas=len(ranking), fuentes_utilizadas=list(activos),
+    return dict(comunas=mejores[:5], finalistas=[dict(id=c["id"], puesto=c["puesto"], puntaje=c["puntaje"]) for c in mejores], lideres=lideres, comparadas=len(ranking), fuentes_utilizadas=list(activos),
                 indicadores_utilizados=sum(map(len, activos.values())))
 
 

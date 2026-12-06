@@ -133,7 +133,8 @@ def ia_fuentes(request):
             logger.warning("No se pudo guardar la lista de vectores en un .txt.", exc_info=True)
     try:
         muestra = comparacion.cargar_observaciones(resultado["recomendaciones"], incluir_santiago=incluir_santiago)
-        ranking = comparacion.comparar(resultado["recomendaciones"], instantanea=muestra, regiones=resultado.get("regiones", []))
+        ranking = comparacion.comparar(resultado["recomendaciones"], instantanea=muestra, regiones=resultado.get("regiones", []),
+                                     pesos_fijos=resultado.get("seleccion_directa", False))
         token = uuid4().hex
         cache.set("smart-match:" + token, (descripcion, resultado, muestra), timeout=3600)
         resultado["analisis"] = token
@@ -192,6 +193,8 @@ def ajustar_analisis(request):
         return api_response({"error":"Selecciona regiones del análisis."}, 400)
     fuentes = resultado["recomendaciones"]
     prioridad = body.get("prioridad")
+    if prioridad is not None and resultado.get("seleccion_directa"):
+        return api_response({"error": "Este análisis conserva la ponderación de Inkling."}, 400)
     if prioridad is not None:
         if type(prioridad) is not int or prioridad not in {f["numero"] for f in fuentes}:
             return api_response({"error":"Selecciona un vector del análisis."}, 400)
@@ -208,7 +211,8 @@ def ajustar_analisis(request):
         fuentes = sorted([dict(f, peso=w) for f,w in zip(fuentes,pesos)],key=lambda f:-f["peso"])
         for i,f in enumerate(fuentes,1):
             f["puesto"] = i
-    ranking = comparacion.comparar(fuentes, instantanea=muestra, regiones=regiones)
+    ranking = comparacion.comparar(fuentes, instantanea=muestra, regiones=regiones,
+                                  pesos_fijos=resultado.get("seleccion_directa", False))
     pregunta = body.get("pregunta", "")
     if not isinstance(pregunta,str) or len(pregunta)>1000:
         return api_response({"error":"La pregunta debe tener hasta 1.000 caracteres."},400)

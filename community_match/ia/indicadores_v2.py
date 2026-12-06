@@ -156,53 +156,104 @@ def indice_planes(ruta, version):
         return indice_entrenamiento(json.loads(linea) for linea in archivo if linea.strip())
 
 
-@lru_cache(maxsize=2)
-def indice_produccion(ruta, version):
-    """Ejemplos compactos de las tres particiones para inferencia, fuera de evaluación."""
-    indice = []
-    with ruta.open(encoding="utf-8-sig") as archivo:
-        for linea in archivo:
-            if not linea.strip():
-                continue
-            caso = json.loads(linea)
-            entrada, salida = caso["inputs"], caso["outputs"]
-            ejemplo = {"proyecto": entrada["descripcion_proyecto"]}
-            if "vectores" in salida:
-                ejemplo["vectores"] = [{k: v[k] for k in ("numero", "clave", "peso", "sentido")}
-                                      for v in salida["vectores"]]
-            else:
-                nombres = {v["id"]: v["indicador"] for v in entrada["vectores_candidatos"]}
-                ejemplo["prioridades"] = [(nombres[e["id_vector"]], e["peso_pct"])
-                                         for e in salida["evaluaciones"] if e["peso_pct"] > 0]
-            indice.append((palabras(entrada), ejemplo))
-    return indice
+class PlanComparador(PlanProyecto):
+    vectores: list[VectorProyecto] = Field(min_length=10, max_length=10)
+
+
+def seleccionar_diez(descripcion, incluir_santiago):
+    from .recomendador import catalogo
+    from ..comunas import LISTA_COMUNAS, leer_lista_comunas
+
+    dic = vectores.leer_diccionario()
+    fuentes = {int(n): harness.etiqueta_fila(fila) for n, fila in catalogo().iterrows()}
+    puntuables = {(n, k) for n, claves in dic.items() for k, f in claves.items()
+                  if f["unidad"] not in {"categoría", "fecha", "sí/no"} and f.get("cobertura", 0) >= 2}
+    catalogo_completo = [
+        dict(numero=n, descripcion=nombre, indicadores=[
+            dict(clave=k, descripcion=f["descripcion"], unidad=f["unidad"], anio=f["anio"], puntuable=(n, k) in puntuables)
+            for k, f in dic.get(n, {}).items()])
+        for n, nombre in fuentes.items()
+    ]
+    regiones = [nombre for nombre, _ in leer_lista_comunas(LISTA_COMUNAS.read_text(encoding="utf8"))]
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", "Eres Inkling 2 Mini. Lee todo el catálogo y selecciona exactamente diez vectores de fuentes "
+         "distintas con datos comparables para este proyecto. Cada vector corresponde a un indicador. "
+         "Las fuentes sin indicadores están inventariadas pero no tienen datos para puntuar. Usa solo claves "
+         "literales marcadas puntuable=true y pertinentes. Los únicos números de fuente con indicadores son {elegibles}. Evalúa la relación con las necesidades concretas, "
+         "sin inventar correlaciones estadísticas. Evita duplicar una misma señal. Para cada vector asigna "
+         "peso entero positivo (suma 100), sentido mayor o menor y una explicación breve de su importancia, "
+         "su dirección y cualquier aproximación. Considera exposición y meses de operación en Chile. "
+         "No elijas comunas. Regiones válidas: {regiones}. {alcance}"),
+        ("human", "Proyecto: {descripcion}\nCatálogo completo: {catalogo}\nCorrecciones: {correcciones}")])
+    modelo = harness.crear_modelo("openai:inkling-2-mini")
+    cadena = harness.cadena_estructurada(prompt, modelo, PlanComparador, "seleccion_diez")
+    entrada = dict(descripcion=descripcion, catalogo=json.dumps(catalogo_completo, ensure_ascii=False),
+                   regiones=regiones, alcance="Incluye la RM." if incluir_santiago else "Excluye la RM.",
+                   elegibles=sorted(dic), correcciones="")
+    for intento in range(3):
+        try:
+            plan = cadena.invoke(entrada)
+        except harness.ErrorModelo:
+            if intento == 2:
+                raise
+            entrada["correcciones"] = "Devuelve un plan completo con exactamente diez vectores."
+            continue
+        errores = []
+        numeros = [v.numero for v in plan.vectores]
+        if len(set(numeros)) != 10:
+            errores.append(f"Hay fuentes repetidas en {numeros}. Usa diez fuentes distintas.")
+        total = sum(v.peso for v in plan.vectores)
+        if total != 100:
+            errores.append(f"Los pesos anteriores suman {total}. Deben sumar 100.")
+        if not set(plan.regiones).issubset(regiones):
+            errores.append("Usa regiones literales del catálogo o [] para una búsqueda nacional.")
+        for v in plan.vectores:
+            if (v.numero, v.clave) not in puntuables:
+                errores.append(f"La fuente {v.numero} no admite la clave {v.clave} para el cálculo.")
+            if not v.por_que.strip():
+                errores.append(f"Falta el motivo de la fuente {v.numero}.")
+        if not errores:
+            break
+        entrada["correcciones"] = json.dumps(plan.model_dump(), ensure_ascii=False) + " " + " ".join(errores)
+    else:
+        raise harness.ErrorModelo("Inkling no completó un plan válido. " + " ".join(errores))
+    filas = []
+    for puesto, v in enumerate(sorted(plan.vectores, key=lambda v: -v.peso), 1):
+        ficha = dic[v.numero][v.clave]
+        indicador = dict(clave=v.clave, sentido=v.sentido, por_que=v.por_que)
+        etiqueta = ficha["descripcion"]
+        meses = list(dict.fromkeys(plan.meses_operacion))
+        if v.numero == 107 and 0 < len(meses) < 12:
+            indicador["meses"] = meses
+            etiqueta = clima.descripcion_temporada(v.clave, ficha, meses)
+        filas.append(dict(numero=v.numero, puesto=puesto, nombre=fuentes[v.numero], indicador=etiqueta,
+                          peso=v.peso, estado="cargada", por_que=v.por_que,
+                          datos_a_buscar=[], indicadores=[indicador]))
+    return dict(modelo="inkling-2-mini", seleccion_directa=True, fuentes_revisadas=len(fuentes),
+                indicadores_en_catalogo=sum(len(c) for c in dic.values()), recomendaciones=filas,
+                fuentes=[f["nombre"] for f in filas], perfil_resumen=plan.perfil_resumen,
+                regiones=plan.regiones, faltan_regiones=plan.faltan_regiones)
 
 
 def planificar_comparacion(descripcion, *, candidato=None, usar_selector_local=True, incluir_santiago=False):
     from .recomendador import catalogo
 
     if candidato is None:
-        entrada_proyecto = {"descripcion_proyecto": descripcion}
-        ejemplos = []
-        for ruta in (ARCHIVO, ARCHIVO.with_name("pruebas_15_vectores.jsonl")):
-            indice = indice_produccion(ruta, ruta.stat().st_mtime_ns)
-            for _, ejemplo in cercanos(indice, entrada_proyecto)[:2]:
-                ejemplos.append(ejemplo)
-    else:
-        # Las evaluaciones explícitas conservan la separación por partición.
-        indice = indice_web(ARCHIVO, ARCHIVO.stat().st_mtime_ns, CASOS_CLIMA.stat().st_mtime_ns)
-        ejemplos = []
-        for _, caso in cercanos(indice, {"descripcion_proyecto": descripcion})[:2]:
-            nombres = {v["id"]: v["indicador"] for v in caso["inputs"]["vectores_candidatos"]}
+        return seleccionar_diez(descripcion, incluir_santiago)
+    # Las evaluaciones históricas de 15 fuentes mantienen su propio protocolo.
+    indice = indice_web(ARCHIVO, ARCHIVO.stat().st_mtime_ns, CASOS_CLIMA.stat().st_mtime_ns)
+    ejemplos = []
+    for _, caso in cercanos(indice, {"descripcion_proyecto": descripcion})[:2]:
+        nombres = {v["id"]: v["indicador"] for v in caso["inputs"]["vectores_candidatos"]}
+        ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
+            prioridades=[(nombres[e["id_vector"]], e["peso_pct"]) for e in caso["outputs"]["evaluaciones"]
+                         if e["peso_pct"] > 0]))
+    if candidato:
+        ruta = ARCHIVO.with_name("pruebas_15_vectores.jsonl")
+        planes = indice_planes(ruta, ruta.stat().st_mtime_ns)
+        for _, caso in cercanos(planes, {"descripcion_proyecto": descripcion})[:2]:
             ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
-                prioridades=[(nombres[e["id_vector"]], e["peso_pct"]) for e in caso["outputs"]["evaluaciones"]
-                             if e["peso_pct"] > 0]))
-        if candidato:
-            ruta = ARCHIVO.with_name("pruebas_15_vectores.jsonl")
-            planes = indice_planes(ruta, ruta.stat().st_mtime_ns)
-            for _, caso in cercanos(planes, {"descripcion_proyecto": descripcion})[:2]:
-                ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
-                    vectores=[{k:v[k] for k in ("numero","clave","peso","sentido")} for v in caso["outputs"]["vectores"]]))
+                vectores=[{k:v[k] for k in ("numero","clave","peso","sentido")} for v in caso["outputs"]["vectores"]]))
     df = catalogo()
     diccionario = vectores.leer_diccionario()
     fuentes = {n: harness.etiqueta_fila(df.loc[n]) for n in diccionario}
