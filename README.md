@@ -34,6 +34,12 @@ El componente que se entrenó en este proyecto es un **selector local que orient
 2. **Selector que usa la web.** La versión preferida se ajustó con **100 proyectos etiquetados individualmente**, repartidos en **37 familias**. Convierte las palabras y pares de palabras del proyecto en valores numéricos y aprende a estimar el peso de cada indicador mediante una regresión regularizada. Al llegar un proyecto nuevo, envía a Inkling prioridades sugeridas y, si encuentra un proyecto suficientemente parecido, un ejemplo resuelto. Inkling puede cambiar la selección y los pesos después de revisar el catálogo completo. [Código del selector](community_match/ia/priorizador_proyectos.py)
 3. **Experimento con DSPy y MIPROv2.** En el conjunto de prioridades se reservaron 4.000 casos para entrenamiento, 500 para validación y 500 para prueba. El piloto usó 80 de los primeros y 30 de validación para explorar instrucciones y ejemplos. La instrucción base ganó en validación. Después se comparó con la alternativa de cinco ejemplos en los mismos 500 proyectos de prueba. [Script del experimento](evaluar_mipro_v2.py)
 
+## Ingeniería de contexto con Markdown y RAG
+
+**Ingeniería de README y contexto.** Este README explica el método para quien instala o revisa el proyecto. El documento Markdown que Django lee durante una consulta es el catálogo de fuentes. El comparador interpreta sus tablas y cruza cada fuente con el diccionario de indicadores. Así Inkling recibe los nombres, las claves, las unidades, los años y una marca que indica qué datos puede usar para puntuar. [Catálogo en Markdown](community_match/ia/catalogo_chile.md) · [Construcción del contexto](community_match/ia/indicadores_v2.py)
+
+**Inyección de contexto mediante RAG** (generación aumentada por recuperación). Si alguien escribe «quiero abrir una residencia para adultos mayores», el selector compara las palabras y pares de palabras de esa descripción con los proyectos etiquetados. Recupera **un solo caso**, el más parecido, si su puntuación de similitud alcanza **0,35**. Django incorpora ese caso y sus justificaciones a la consulta que envía a Inkling. Por debajo del umbral, Inkling recibe el catálogo y las sugerencias disponibles sin ese ejemplo. El modelo decide qué razones se aplican al proyecto actual y asigna sus propios pesos. [Recuperación del ejemplo](community_match/ia/priorizador_proyectos.py) · [Incorporación a la consulta](community_match/ia/indicadores_v2.py)
+
 ## Qué tan bien coincidieron las selecciones
 
 | Evaluación | Qué se comparó | Resultado |
