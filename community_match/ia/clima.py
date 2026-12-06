@@ -31,7 +31,10 @@ def valor_temporada(datos, clave, meses):
     suma = sum(p[0] for p in partes)
     # Cada parte guarda suma y días por año; los promedios ponderan cada día por igual.
     if clave not in ACUMULADOS:
-        suma /= sum(p[1] for p in partes)
+        dias = sum(p[1] for p in partes)
+        if dias <= 0:
+            return None
+        suma /= dias
     return round(suma, 3)
 
 PESO_EXTERIOR = 6

@@ -70,6 +70,19 @@ def comunas(request):
         return api_response({"error": COMUNAS_NO_DISPONIBLES}, 503)
 
 
+def explicar_ranking(descripcion, ranking):
+    if getattr(settings, "SMART_MATCH_LOCAL", False) or not ranking["comunas"]:
+        return
+    from .ia import comparacion
+    try:
+        motivos = comparacion.explicar(descripcion, ranking["comunas"])
+        for comuna in ranking["comunas"]:
+            comuna["explicacion"] = motivos[comuna["id"]]
+    except Exception:
+        logger.exception("No se pudo redactar la explicación del ranking.")
+        ranking["aviso"] = "La explicación de la IA no está disponible. Puedes consultar los datos del cálculo."
+
+
 @require_POST
 def ia_fuentes(request):
     """Smart Match con IA: recibe la descripción de la empresa y devuelve los nombres
@@ -131,14 +144,7 @@ def ia_fuentes(request):
     except DatabaseError:
         logger.exception("No se pudieron comparar los datos comunales.")
         return api_response({"error": "La base de datos comunales no está disponible."}, 503)
-    if ranking["comunas"] and not getattr(settings, "SMART_MATCH_LOCAL", False):
-        try:
-            motivos = comparacion.explicar(descripcion, ranking["comunas"])
-            for comuna in ranking["comunas"]:
-                comuna["explicacion"] = motivos[comuna["id"]]
-        except Exception:
-            logger.exception("No se pudo redactar la explicación del ranking.")
-            ranking["aviso"] = "La explicación de la IA no está disponible. Puedes consultar los datos del cálculo."
+    explicar_ranking(descripcion, ranking)
     resultado["comparacion"] = ranking
     return api_response(resultado)
 
@@ -209,13 +215,7 @@ def ajustar_analisis(request):
     pregunta = body.get("pregunta", "")
     if not isinstance(pregunta,str) or len(pregunta)>1000:
         return api_response({"error":"La pregunta debe tener hasta 1.000 caracteres."},400)
-    if ranking["comunas"] and not getattr(settings, "SMART_MATCH_LOCAL", False):
-        try:
-            contexto = descripcion + ("\nPregunta sobre estos resultados: " + pregunta if pregunta else "")
-            motivos = comparacion.explicar(contexto,ranking["comunas"])
-            for comuna in ranking["comunas"]:
-                comuna["explicacion"] = motivos[comuna["id"]]
-        except Exception:
-            ranking["aviso"] = "Consulta los datos del cálculo. La explicación no está disponible."
+    contexto = descripcion + ("\nPregunta sobre estos resultados: " + pregunta if pregunta else "")
+    explicar_ranking(contexto, ranking)
     return api_response(dict(resultado, analisis=token, regiones_disponibles=disponibles, recomendaciones=fuentes,
                              fuentes=[f["nombre"] for f in fuentes], comparacion=ranking, ajuste_manual=prioridad is not None))

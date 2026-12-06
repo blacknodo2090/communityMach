@@ -118,6 +118,11 @@ class ComparacionTests(TestCase):
         self.assertEqual([c["nombre"] for c in ranking], ["A", "B"])
         self.assertEqual(ranking[0]["evidencia"][0]["valor"], round(400/90, 3))
 
+    def test_promedio_climatico_sin_dias_observados(self):
+        from .ia.clima import valor_temporada
+        datos = {"_clima_mensual": {"viento_medio_ms": {"1": [0, 0]}}}
+        self.assertIsNone(valor_temporada(datos, "viento_medio_ms", [1]))
+
     def test_ajuste_reutiliza_datos_congelados_y_valida_regiones(self):
         from django.core.cache import cache
         from uuid import uuid4
