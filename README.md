@@ -4,7 +4,7 @@
 
 Community Match reúne en una sola base datos sobre las comunas de Chile que hoy están dispersos entre distintas fuentes. La plataforma contempla **256 vectores de información** en áreas como población, salud, educación, deporte y actividad económica. Cada vector describe un aspecto concreto de una comuna, como la cantidad de personas mayores que viven en ella o la cantidad de deportistas inscritos en sus clubes.
 
-**Cada comuna puede subir la información que considera importante para su territorio.** El municipio y las organizaciones locales pueden aportar datos sobre las necesidades que observan y actualizar las cifras cuando tengan un registro más reciente. Al compartir datos locales con su fuente y fecha, ayudas a que las empresas encuentren tu comuna cuando buscan un lugar donde su proyecto pueda responder a una necesidad concreta.
+**Cada comuna puede subir la información que considera importante para su territorio.** El municipio y las organizaciones locales pueden aportar datos sobre las necesidades que observan y actualizar las cifras cuando tengan un registro más reciente. Al compartir datos locales con su fuente y fecha, ayudas a que las empresas encuentren tu comuna y conozcan sus necesidades. El chat de la plataforma busca facilitar el contacto directo. Una empresa interesada puede conversar con el municipio o con la organización que aportó los datos, escuchar sus prioridades y acordar una solución con la comunidad.
 
 ## Qué busca COMMUNITY-IA
 
