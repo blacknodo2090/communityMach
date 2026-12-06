@@ -156,11 +156,19 @@ def indice_planes(ruta, version):
         return indice_entrenamiento(json.loads(linea) for linea in archivo if linea.strip())
 
 
+class MedidaMeteo(BaseModel):
+    clave: str
+    sentido: Literal["mayor", "menor"]
+    por_que: str = Field(min_length=1)
+
+
 class PlanComparador(PlanProyecto):
+    faltan_regiones: bool = Field(default=False, description="En Match la búsqueda geográfica es automática. Devuelve false.")
+    meteo_adicionales: list[MedidaMeteo] = Field(default_factory=list, max_length=3)
     vectores: list[VectorProyecto] = Field(min_length=10, max_length=10)
 
 
-def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=""):
+def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion="", usar_priorizador=True):
     from .recomendador import catalogo
     from ..comunas import LISTA_COMUNAS, leer_lista_comunas
 
@@ -174,6 +182,13 @@ def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=
             for k, f in dic.get(n, {}).items()])
         for n, nombre in fuentes.items()
     ]
+    from . import meteo_match as meteo
+    fuentes[meteo.FUENTE] = meteo.NOMBRE
+    medidas_web = {k: dict(descripcion=d, unidad=u, anio="Último ciclo completo") for k,(d,u) in meteo.MEDIDAS.items()}
+    dic = {**dic, meteo.FUENTE: medidas_web}
+    puntuables.update((meteo.FUENTE, k) for k in medidas_web)
+    catalogo_completo.append(dict(numero=meteo.FUENTE, descripcion=meteo.NOMBRE, indicadores=[
+        dict(clave=k, puntuable=True, **ficha) for k, ficha in medidas_web.items()]))
     regiones = [nombre for nombre, _ in leer_lista_comunas(LISTA_COMUNAS.read_text(encoding="utf8"))]
     prompt = ChatPromptTemplate.from_messages([
         ("system", "Eres Inkling 2 Mini. Lee todo el catálogo y selecciona exactamente diez vectores de fuentes "
@@ -183,13 +198,38 @@ def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=
          "sin inventar correlaciones estadísticas. Evita duplicar una misma señal. Para cada vector asigna "
          "peso entero positivo (suma 100), sentido mayor o menor y una explicación breve de su importancia, "
          "su dirección y cualquier aproximación. Considera exposición y meses de operación en Chile. "
-         "No elijas comunas. Regiones válidas: {regiones}. {alcance}{instrucciones_evaluacion}"),
+         "El objetivo principal es un análisis poblacional. Da la mayor parte del peso al público objetivo y la demanda "
+         "territorial según el proyecto: edades pertinentes, hogares, densidad, evolución demográfica o actividad de los "
+         "clientes previstos. Evita contar la misma población varias veces y no confundas población total con demanda. "
+         "El clima es un ajuste operativo secundario con un máximo conjunto de {tope_clima} puntos de 100. "
+         "Decide si el tiempo meteorológico condiciona realmente el proyecto. Solo en ese caso incluye "
+         "la fuente web 388 entre los diez vectores, eligiendo la variable decisiva y, solo si son necesarias, "
+         "hasta tres meteo_adicionales de esa fuente con clave, sentido y motivo. No dupliques el clima con ARClim. "
+         "Un proyecto interior sin dependencia climática omite 388 y devuelve meteo_adicionales vacío. "
+         "Indica meses_operacion según los meses explícitos o la temporada chilena (verano diciembre a febrero, "
+         "invierno junio a agosto); vacío indica todo el año. El servidor compara y recomienda las comunas. No pidas al usuario elegir comunas ni regiones. Si no especifica regiones, usa regiones=[] y faltan_regiones=false. Si indica una región concreta, respeta el filtro. Regiones válidas: {regiones}. {alcance}{instrucciones_evaluacion}"),
         ("human", "Proyecto: {descripcion}\nCatálogo completo: {catalogo}\nCorrecciones: {correcciones}")])
     modelo = harness.crear_modelo("openai:inkling-2-mini")
     cadena = harness.cadena_estructurada(prompt, modelo, PlanComparador, "seleccion_diez")
     entrada = dict(descripcion=descripcion, catalogo=json.dumps(catalogo_completo, ensure_ascii=False),
-                   regiones=regiones, alcance="Incluye la RM." if incluir_santiago else "Excluye la RM.",
-                   elegibles=sorted(dic), correcciones="", instrucciones_evaluacion=instrucciones_evaluacion)
+                   regiones=regiones, alcance="Incluye la RM." if incluir_santiago else "Django ya excluye la RM. Para todo Chile fuera de Santiago/RM devuelve regiones=[]; solo usa nombres de regiones si el usuario acota positivamente la búsqueda a alguna. No enumeres las demás regiones.",
+                   tope_clima=clima.PESO_EXTERIOR, elegibles=sorted(dic), correcciones="", instrucciones_evaluacion=instrucciones_evaluacion)
+    if usar_priorizador:
+        from .priorizador_proyectos import orientar
+        sugerencias, ejemplo = orientar(descripcion)
+        if sugerencias:
+            entrada["instrucciones_evaluacion"] += (
+                " Orientación de un regresor ajustado con proyectos sintéticos, en formato [fuente, clave, peso orientativo]: "
+                + json.dumps(sugerencias, ensure_ascii=False)
+                + ". Revisa su pertinencia frente a TODO el catálogo. Decide tú los indicadores, meses, sentidos y pesos "
+                "para este proyecto. Descarta sugerencias ajenas al público, a la actividad o a la exposición real."
+            )
+        if ejemplo:
+            entrada["instrucciones_evaluacion"] += (
+                " Caso de entrenamiento etiquetado individualmente por Codex, recuperado por semejanza. "
+                "Usa sus justificaciones como referencia y evalúa cada indicador según la descripción actual: "
+                + json.dumps(ejemplo, ensure_ascii=False)
+            )
     for intento in range(3):
         try:
             plan = cadena.invoke(entrada)
@@ -212,6 +252,15 @@ def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=
                 errores.append(f"La fuente {v.numero} no admite la clave {v.clave} para el cálculo.")
             if not v.por_que.strip():
                 errores.append(f"Falta el motivo de la fuente {v.numero}.")
+        peso_clima = sum(v.peso for v in plan.vectores if v.numero in (107, meteo.FUENTE))
+        if peso_clima > clima.PESO_EXTERIOR:
+            errores.append(f"El clima suma {peso_clima}. Asigna hasta {clima.PESO_EXTERIOR} puntos y distribuye el resto según el público y la demanda.")
+        principales = [v.clave for v in plan.vectores if v.numero == meteo.FUENTE]
+        extras = [m.clave for m in plan.meteo_adicionales]
+        if (extras and not principales) or any(k not in medidas_web for k in extras) or len(set(principales+extras)) != len(principales+extras):
+            errores.append("Usa medidas web distintas del catálogo solo junto a la fuente 388.")
+        if 107 in numeros and meteo.FUENTE in numeros:
+            errores.append("Usa solo la fuente 388 para meteorología.")
         if not errores:
             break
         entrada["correcciones"] = json.dumps(plan.model_dump(), ensure_ascii=False) + " " + " ".join(errores)
@@ -226,9 +275,17 @@ def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=
         if v.numero == 107 and 0 < len(meses) < 12:
             indicador["meses"] = meses
             etiqueta = clima.descripcion_temporada(v.clave, ficha, meses)
+        indicadores = [indicador]
+        if v.numero == meteo.FUENTE:
+            indicadores += [m.model_dump() for m in plan.meteo_adicionales]
+            for medida in indicadores:
+                medida["meses"] = meses
+            etiqueta = " · ".join(medidas_web[m["clave"]]["descripcion"] for m in indicadores)
+            if meses:
+                etiqueta += " (" + clima.nombres_meses(meses) + ")"
         filas.append(dict(numero=v.numero, puesto=puesto, nombre=fuentes[v.numero], indicador=etiqueta,
                           peso=v.peso, estado="cargada", por_que=v.por_que,
-                          datos_a_buscar=[], indicadores=[indicador]))
+                          datos_a_buscar=[], indicadores=indicadores))
     return dict(modelo="inkling-2-mini", seleccion_directa=True, fuentes_revisadas=len(fuentes),
                 indicadores_en_catalogo=sum(len(c) for c in dic.values()), recomendaciones=filas,
                 fuentes=[f["nombre"] for f in filas], perfil_resumen=plan.perfil_resumen,

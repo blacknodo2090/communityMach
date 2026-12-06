@@ -16,15 +16,19 @@ TABLAS = ("region", "comuna", "fuente", "dato_comunal")
 
 
 def copiar_aplicacion(app):
-    archivos = ["manage.py", "servir_demo.py", "community_match/templates/index.html",
+    archivos = ["manage.py", "servir_demo.py", "community_match/templates/index.html", "community_match/templates/bitcommunty.html",
+                "community_match/ia/evaluacion/prioridades_2000.npz", "community_match/templates/meteorologia.html", "community_match/datos/puntos_meteo.json",
                 "community_match/seed.json", "datos-locales/chile-hub/indicadores.json",
                 "community_match/datos/comunas_de_chile.md", "community_match/ia/evaluacion/clima_v2.jsonl",
                 "datos-locales/entrenamiento/community_match_5000_completo.jsonl",
                 "datos-locales/entrenamiento/pruebas_15_vectores.jsonl"]
+    modelo_individual = "community_match/ia/evaluacion/prioridades_codex_individuales.npz"
+    if (ORIGEN / modelo_individual).is_file():
+        archivos.append(modelo_individual)
     for nombre in ("__init__", "wsgi", "settings", "settings_demo", "demo_publica", "models",
-                   "comunas", "services", "storage", "views", "urls"):
+                   "comunas", "meteo", "services", "storage", "views", "urls"):
         archivos.append(f"community_match/{nombre}.py")
-    for nombre in ("__init__.py", "comparacion.py", "selector_local.py", "clima.py", "chile_hub.py",
+    for nombre in ("__init__.py", "comparacion.py", "meteo_match.py", "priorizador_proyectos.py", "selector_local.py", "clima.py", "chile_hub.py",
                    "vectores.py", "harness.py", "diccionario_indicadores.json", "indicadores_v2.py",
                    "recomendador.py", "catalogo_chile.md"):
         archivos.append("community_match/ia/" + nombre)

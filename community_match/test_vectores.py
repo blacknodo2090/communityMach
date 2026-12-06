@@ -94,8 +94,10 @@ class VectoresTests(SimpleTestCase):
         import json
         entrada = cadena.invoke.call_args.args[0]
         catalogo = json.loads(entrada["catalogo"])
-        self.assertEqual(len(catalogo), 387)
-        self.assertEqual(sum(len(f["indicadores"]) for f in catalogo), sum(map(len, self.dic.values())))
+        from .ia import meteo_match
+        self.assertEqual(len(catalogo), 388)
+        self.assertEqual({i["clave"] for i in catalogo[-1]["indicadores"]}, set(meteo_match.MEDIDAS))
+        self.assertEqual(sum(len(f["indicadores"]) for f in catalogo), sum(map(len, self.dic.values())) + len(meteo_match.MEDIDAS))
         self.assertTrue(all(i["descripcion"] for f in catalogo for i in f["indicadores"]))
         self.assertNotIn("propuesta_local", entrada)
         modelo.assert_called_once_with("openai:inkling-2-mini")

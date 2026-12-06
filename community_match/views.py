@@ -24,7 +24,14 @@ logger = logging.getLogger(__name__)
 @never_cache
 @ensure_csrf_cookie
 def index(request):
-    return render(request, "index.html")
+    return render(request, "bitcommunty.html")
+
+
+@require_safe
+@never_cache
+@ensure_csrf_cookie
+def bitcommunty(request):
+    return render(request, "bitcommunty.html")
 
 
 def api_response(body, status=200):
@@ -123,8 +130,6 @@ def ia_fuentes(request):
     except Exception:
         logger.exception("La IA de Smart Match no pudo completar el análisis.")
         return api_response({"error": "La IA no pudo completar el análisis. Intenta de nuevo en un momento."}, 502)
-    if resultado.get("faltan_regiones"):
-        return api_response({"aclaracion":"¿Qué regiones quieres comparar? Añade sus nombres a la descripción."})
     if not local:
         try:
             ruta = guardar_lista(resultado["recomendaciones"], descripcion)  # lista interna de vectores a investigar
@@ -132,7 +137,8 @@ def ia_fuentes(request):
         except OSError:
             logger.warning("No se pudo guardar la lista de vectores en un .txt.", exc_info=True)
     try:
-        muestra = comparacion.cargar_observaciones(resultado["recomendaciones"], incluir_santiago=incluir_santiago)
+        alcance_web = resultado.get("regiones", []) if any(f["numero"] == 388 for f in resultado["recomendaciones"]) else []
+        muestra = comparacion.cargar_observaciones(resultado["recomendaciones"], incluir_santiago=incluir_santiago, regiones=alcance_web)
         ranking = comparacion.comparar(resultado["recomendaciones"], instantanea=muestra, regiones=resultado.get("regiones", []),
                                      pesos_fijos=resultado.get("seleccion_directa", False))
         token = uuid4().hex

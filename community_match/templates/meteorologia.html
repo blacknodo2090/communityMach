@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteorología por comuna · Bitcommunty</title><link rel="stylesheet" href="{% static 'style.css' %}"><link rel="stylesheet" href="{% static 'bitcommunty.css' %}"></head>
+<body class="bc-weather"><main class="wrap"><p><a href="/#match">Volver a comparar comunas</a></p>
+<h1>Histórico meteorológico por comuna</h1>
+<p>Consulta Open-Meteo para un punto de referencia de la comuna y las fechas de tu proyecto.</p>
+<form class="cm-card" method="get">
+<label>Comuna <select required name="comuna"><option value="">Selecciona una comuna</option>
+{% for codigo,nombre in comunas %}<option value="{{ codigo }}" {% if cut == codigo %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></label>
+<label>Desde <input required type="date" name="inicio" value="{{ inicio }}"></label>
+<label>Hasta <input required type="date" name="fin" value="{{ fin }}"></label>
+<label>Frecuencia <select name="escala" id="escala"><option value="daily">Diaria</option><option value="hourly" {% if escala == 'hourly' %}selected{% endif %}>Horaria</option></select></label>
+<label>Variables Open-Meteo <input required name="variables" id="variables" size="58" value="{{ variables }}"></label>
+<p>Puedes consultar viento, humedad, radiación, nubosidad, temperatura del suelo y otras variables. Copia los identificadores del <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">catálogo de Open-Meteo</a> para la frecuencia elegida.</p>
+<button class="cm-btn" name="consultar" value="1">Consultar histórico web</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if filas %}<h2>{{ nombre }}</h2><p>Punto de referencia {{ punto }} · Zona horaria {{ zona }} · Datos de reanálisis de Open-Meteo</p>
+<p><a href="{{ csv }}">Descargar CSV</a> · <a href="{{ url }}">Ver datos originales en JSON</a></p>
+<div style="overflow:auto"><table><thead><tr><th>Fecha y hora local</th>{% for variable,unidad in columnas %}<th>{{ variable }} ({{ unidad }})</th>{% endfor %}</tr></thead>
+<tbody>{% for fila in filas %}<tr>{% for valor in fila %}<td>{{ valor|default_if_none:"Sin dato" }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
+</main><script>
+const frecuencia = document.getElementById('escala'), variables = document.getElementById('variables');
+const diarios = 'temperature_2m_max,precipitation_sum', horarios = 'temperature_2m,relative_humidity_2m,wind_speed_10m,shortwave_radiation';
+frecuencia.addEventListener('change', () => {
+  if ([diarios, horarios].includes(variables.value)) variables.value = frecuencia.value === 'daily' ? diarios : horarios;
+});
+</script></body></html>

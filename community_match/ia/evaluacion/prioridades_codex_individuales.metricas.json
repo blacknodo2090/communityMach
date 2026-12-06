@@ -1,0 +1,316 @@
+{
+  "dataset_sha256": "d7f789b9ea7f57ea86c6c67c9433144a370c4e427c70ad8168428a32408a0c07",
+  "casos": 100,
+  "pliegues": [
+    50,
+    13,
+    13,
+    12,
+    12
+  ],
+  "familias": 37,
+  "promedio_por_caso": {
+    "aciertos_selector_de_10": 5.8,
+    "redistribucion_selector_de_100": 44.57515,
+    "aciertos_media_de_10": 2.79,
+    "redistribucion_media_de_100": 79.18555
+  },
+  "por_familia": {
+    "academia de idiomas": {
+      "pliegue": 3,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 42.27128,
+      "aciertos_media_de_10": 4,
+      "redistribucion_media_de_100": 65.80916
+    },
+    "academia de oficios": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 49,
+      "aciertos_media_de_10": 4,
+      "redistribucion_media_de_100": 70.34432
+    },
+    "academia de pádel": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 60.80328,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 77.57301
+    },
+    "agencia de facturación electrónica": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 35.09728,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 71.19048
+    },
+    "asesoría de nóminas": {
+      "pliegue": 3,
+      "casos": 2,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 37.46707,
+      "aciertos_media_de_10": 2.5,
+      "redistribucion_media_de_100": 85.22901
+    },
+    "centro de audiología": {
+      "pliegue": 5,
+      "casos": 2,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 50.6482,
+      "aciertos_media_de_10": 2.5,
+      "redistribucion_media_de_100": 76.86364
+    },
+    "centro de bádminton": {
+      "pliegue": 3,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 45.92029,
+      "aciertos_media_de_10": 4,
+      "redistribucion_media_de_100": 80.41985
+    },
+    "centro de envejecimiento activo": {
+      "pliegue": 3,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 63.11544,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 79.8855
+    },
+    "centro de formación digital": {
+      "pliegue": 4,
+      "casos": 2,
+      "aciertos_selector_de_10": 7,
+      "redistribucion_selector_de_100": 42.29653,
+      "aciertos_media_de_10": 3.5,
+      "redistribucion_media_de_100": 76.40476
+    },
+    "centro de rehabilitación geriátrica": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 69.15254,
+      "aciertos_media_de_10": 1,
+      "redistribucion_media_de_100": 94
+    },
+    "centro de terapia ocupacional": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 47.99281,
+      "aciertos_media_de_10": 2,
+      "redistribucion_media_de_100": 86.60628
+    },
+    "centro diurno geriátrico": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 53.19048,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 82.01848
+    },
+    "club de básquetbol": {
+      "pliegue": 3,
+      "casos": 2,
+      "aciertos_selector_de_10": 5.5,
+      "redistribucion_selector_de_100": 38.3288,
+      "aciertos_media_de_10": 2.5,
+      "redistribucion_media_de_100": 81.38168
+    },
+    "consulta de fonoaudiología": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 52.12605,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 79.06593
+    },
+    "consulta de kinesiología": {
+      "pliegue": 5,
+      "casos": 2,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 42.50041,
+      "aciertos_media_de_10": 1.5,
+      "redistribucion_media_de_100": 85.13636
+    },
+    "consultora tributaria": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 38.60317,
+      "aciertos_media_de_10": 2,
+      "redistribucion_media_de_100": 84.90909
+    },
+    "corredora de propiedades": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 60.27869,
+      "aciertos_media_de_10": 5,
+      "redistribucion_media_de_100": 67.45455
+    },
+    "cuadrilla de mantención de jardines": {
+      "pliegue": 3,
+      "casos": 2,
+      "aciertos_selector_de_10": 7.5,
+      "redistribucion_selector_de_100": 34.03728,
+      "aciertos_media_de_10": 2,
+      "redistribucion_media_de_100": 86.67176
+    },
+    "cuadrilla de mantenimiento de techos": {
+      "pliegue": 3,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 45.7561,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 82.8855
+    },
+    "escuela de programación": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 43.89953,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 85.63956
+    },
+    "escuela de tenis": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 8,
+      "redistribucion_selector_de_100": 26.22813,
+      "aciertos_media_de_10": 4,
+      "redistribucion_media_de_100": 79.36364
+    },
+    "escuela de voleibol": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 61,
+      "aciertos_media_de_10": 5,
+      "redistribucion_media_de_100": 70.90909
+    },
+    "estudio de remodelación de viviendas": {
+      "pliegue": 3,
+      "casos": 1,
+      "aciertos_selector_de_10": 7,
+      "redistribucion_selector_de_100": 32.02312,
+      "aciertos_media_de_10": 2,
+      "redistribucion_media_de_100": 87.8855
+    },
+    "instituto de certificación técnica": {
+      "pliegue": 2,
+      "casos": 2,
+      "aciertos_selector_de_10": 5.5,
+      "redistribucion_selector_de_100": 42.10791,
+      "aciertos_media_de_10": 2.5,
+      "redistribucion_media_de_100": 83.10628
+    },
+    "jardín infantil": {
+      "pliegue": 1,
+      "casos": 50,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 43.29935,
+      "aciertos_media_de_10": 2.56,
+      "redistribucion_media_de_100": 80.18185
+    },
+    "oficina contable": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 30.45864,
+      "aciertos_media_de_10": 4,
+      "redistribucion_media_de_100": 66.1793
+    },
+    "oficina de tasación residencial": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 48.14337,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 72.15385
+    },
+    "policlínico de rehabilitación": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 57.138,
+      "aciertos_media_de_10": 2,
+      "redistribucion_media_de_100": 89.6044
+    },
+    "residencia de adultos mayores": {
+      "pliegue": 4,
+      "casos": 2,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 48.83628,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 81.76374
+    },
+    "sala cuna": {
+      "pliegue": 2,
+      "casos": 3,
+      "aciertos_selector_de_10": 5.66667,
+      "redistribucion_selector_de_100": 34.92395,
+      "aciertos_media_de_10": 4.33333,
+      "redistribucion_media_de_100": 50.42329
+    },
+    "servicio de administración de edificios": {
+      "pliegue": 2,
+      "casos": 2,
+      "aciertos_selector_de_10": 4.5,
+      "redistribucion_selector_de_100": 72.66883,
+      "aciertos_media_de_10": 3.5,
+      "redistribucion_media_de_100": 81.70795
+    },
+    "servicio de inspección de viviendas": {
+      "pliegue": 3,
+      "casos": 2,
+      "aciertos_selector_de_10": 5,
+      "redistribucion_selector_de_100": 49.29729,
+      "aciertos_media_de_10": 3.5,
+      "redistribucion_media_de_100": 73.35115
+    },
+    "servicio de limpieza de paneles solares": {
+      "pliegue": 2,
+      "casos": 1,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 43.3349,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 76.72458
+    },
+    "servicio de pintura de fachadas": {
+      "pliegue": 4,
+      "casos": 1,
+      "aciertos_selector_de_10": 7,
+      "redistribucion_selector_de_100": 39.78218,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 88.15385
+    },
+    "servicio de reparación de terrazas": {
+      "pliegue": 5,
+      "casos": 2,
+      "aciertos_selector_de_10": 5.5,
+      "redistribucion_selector_de_100": 54.99204,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 84.45455
+    },
+    "servicio de respiro para cuidadores": {
+      "pliegue": 5,
+      "casos": 1,
+      "aciertos_selector_de_10": 4,
+      "redistribucion_selector_de_100": 55.6773,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 79.0
+    },
+    "soporte informático empresarial": {
+      "pliegue": 4,
+      "casos": 2,
+      "aciertos_selector_de_10": 6,
+      "redistribucion_selector_de_100": 30.21074,
+      "aciertos_media_de_10": 3,
+      "redistribucion_media_de_100": 74.13736
+    }
+  }
+}

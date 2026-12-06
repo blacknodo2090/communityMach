@@ -21,7 +21,7 @@ $env:CM_PORT = '18075'
 .\Montar.cmd
 ```
 
-`Montar.cmd` reproduce el comparador local listo para usar. `Inicio.cmd` sigue siendo la entrada de desarrollo con `runserver` y su propia base. Para editar y volver a probar una revisión usa una copia de desarrollo. El servidor portátil ejecuta la copia de código que quedó en `.instancia/app` al montarla.
+`Montar.cmd` inicia la web Bitcommunty con el comparador de Inkling. `Inicio.cmd` sigue siendo la entrada de desarrollo con `runserver` y su propia base. Para editar y volver a probar una revisión usa una copia de desarrollo. El servidor portátil ejecuta la copia de código que quedó en `.instancia/app` al montarla.
 
 ## 2. Qué se transfiere
 
@@ -44,7 +44,7 @@ La copia comunal contiene únicamente las cuatro tablas territoriales. Las cuent
 3. Django consulta primero chile-hub y completa los datos faltantes con SQLite. Para un indicador climático estacional usa los meses de operación del plan. La casilla geográfica permite incluir la Región Metropolitana, que queda excluida por defecto.
 4. El puntaje es la suma de las posiciones relativas de los indicadores (de 0 a 100), multiplicadas por sus pesos y divididas por 100. Los indicadores sin observación comparable aportan cero puntos y reducen la cobertura. El servidor conserva hasta ocho finalistas por puntaje y entrega las cinco primeras para las fichas públicas. La tabla superior presenta los diez indicadores y sus motivos.
 
-El comparador requiere una clave de Inkling en el servidor. Configura LLM_BASE_URL=https://inkling.velum.sh/v1 y LLM_API_KEY en el entorno, en el archivo que señale CM_IA_ENV o en %LOCALAPPDATA%/CommunityMatch/ia.env. Reinicia el proceso tras cambiar la configuración. Si falla la planificación remota, la web comunica el error. Los 10.000 casos permanecen disponibles para evaluaciones históricas; el flujo interactivo selecciona directamente desde el catálogo. Las cifras de las secciones 6 y 9 corresponden al selector local anterior.
+El montaje incluye el selector entrenado con 100 proyectos y su modelo de respaldo. Si el proyecto requiere meteorología, Django consulta el histórico de Open-Meteo por comuna y temporada; el clima aporta hasta 6 puntos sobre 100. El comparador requiere una clave de Inkling en el servidor. Configura LLM_BASE_URL=https://inkling.velum.sh/v1 y LLM_API_KEY en el entorno, en el archivo que señale CM_IA_ENV o en %LOCALAPPDATA%/CommunityMatch/ia.env. Reinicia el proceso tras cambiar la configuración. Si falla la planificación remota, la web comunica el error. Los 10.000 casos permanecen disponibles para evaluaciones históricas; el flujo interactivo selecciona directamente desde el catálogo. Las cifras de las secciones 6 y 9 corresponden al selector local anterior.
 
 El endpoint de inferencia no expuso la ruta estándar de ajuste fino al comprobarla. Para actualizar una instalación existente, prepara el código y los archivos de entrenamiento de la nueva revisión y conserva una copia privada de los datos de la instancia anterior.
 

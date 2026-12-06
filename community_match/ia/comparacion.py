@@ -11,15 +11,22 @@ from pydantic import BaseModel
 
 from ..comunas import fuera_de_santiago
 from ..models import Comuna, DatoComunal
-from . import chile_hub, clima, harness, vectores
+from . import chile_hub, clima, harness, meteo_match, vectores
 
 
-def cargar_observaciones(fuentes, *, incluir_santiago=False):
+def cargar_observaciones(fuentes, *, incluir_santiago=False, regiones=()):
     dic = vectores.leer_diccionario()
     criterios = {}
     for fuente in fuentes:
         for ind in fuente["indicadores"]:
             par = (fuente["numero"], ind["clave"])
+            if par[0] == meteo_match.FUENTE:
+                desc, unidad = meteo_match.MEDIDAS[par[1]]
+                tramos = meteo_match.intervalos(ind.get("meses"))
+                periodo = ", ".join(f"{a.isoformat()} a {b.isoformat()}" for a,b in tramos)
+                criterios[par] = dict(ind, fuente=par[0], nombre=fuente["nombre"], unidad=unidad,
+                                      anio=periodo, descripcion=desc)
+                continue
             ficha = dic.get(par[0], {}).get(par[1])
             if ficha and ind["sentido"] in ("mayor", "menor"):
                 criterios[par] = dict(ind, fuente=par[0], nombre=fuente["nombre"],
@@ -34,10 +41,21 @@ def cargar_observaciones(fuentes, *, incluir_santiago=False):
     faltantes = defaultdict(list)
     if criterios:
         universo = Comuna.objects.all() if incluir_santiago else fuera_de_santiago(Comuna.objects.all())
+        if regiones:
+            universo = universo.filter(region__nombre__in=regiones)
         comunas = list(universo.values_list("id", "codigo_cut", "nombre", "region__nombre"))
         for cid, cut, nombre, region in comunas:
             nombres[cid] = (nombre, region)
+        web = [clave for numero, clave in criterios if numero == meteo_match.FUENTE]
+        if web:
+            meses = criterios[meteo_match.FUENTE, web[0]].get("meses")
+            web_datos = meteo_match.consultar(comunas, web, meteo_match.intervalos(meses))
+            for cid, medidas in web_datos.items():
+                for clave, valor in medidas.items():
+                    series[meteo_match.FUENTE, clave].append((valor, cid, dict(origen="Open-Meteo", url="https://open-meteo.com/en/docs/historical-weather-api")))
         for par, criterio in criterios.items():
+            if par[0] == meteo_match.FUENTE:
+                continue
             serie = hub.get(f"{par[0]}/{par[1]}")
             if criterio.get("meses"):
                 serie = hub.get(f"{par[0]}/{par[1]}/meses/" + ",".join(map(str, sorted(criterio["meses"]))))
@@ -121,7 +139,10 @@ def comparar(fuentes, *, instantanea=None, regiones=(), pesos_fijos=False):
             evidencia=[dict(criterios[p], **{k:v for k,v in evidencia[cid].get(p, {}).items() if k != "anio"},
                             periodo=evidencia[cid].get(p, {}).get("anio", criterios[p]["anio"]))
                        for pares in activos.values() for p in pares]))
-    return dict(comunas=mejores[:5], finalistas=[dict(id=c["id"], puesto=c["puesto"], puntaje=c["puntaje"]) for c in mejores], lideres=lideres, comparadas=len(ranking), fuentes_utilizadas=list(activos),
+    faltas_web = [c["descripcion"] for par,c in criterios.items() if par[0] == meteo_match.FUENTE and
+                  len({fila[1] for fila in series.get(par, ())} & permitidas) < len(permitidas)]
+    aviso = ("Cobertura incompleta de Open-Meteo para " + ", ".join(faltas_web) + ". Consulta la cobertura de cada comuna.") if faltas_web else ""
+    return dict(aviso=aviso, comunas=mejores[:5], finalistas=[dict(id=c["id"], puesto=c["puesto"], puntaje=c["puntaje"]) for c in mejores], lideres=lideres, comparadas=len(ranking), fuentes_utilizadas=list(activos),
                 indicadores_utilizados=sum(map(len, activos.values())))
 
 
