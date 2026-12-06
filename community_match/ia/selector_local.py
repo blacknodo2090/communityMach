@@ -141,13 +141,73 @@ def plan(scores, dic):
     return [dict(numero=n,clave=k,sentido=s,peso=p) for (n,k,s,_),p in zip(elegidas,pesos)]
 
 
+# Señales territoriales disponibles para instalaciones deportivas de uso recurrente.
+# Los niveles son prioridades relativas; los pesos finales incorporan el modelo local.
+PISTAS = (
+    (218, "dimension_accesibilidad", "mayor", 10, "Facilidad de acceso para jugadores que se desplazan al recinto."),
+    (358, "densidad_hab_km2_2025", "mayor", 9, "Una mayor concentración de residentes amplía el público cercano."),
+    (6, "poblacion_2026", "mayor", 8, "Estima el tamaño actual del público potencial de la comuna."),
+    (86, "monto_mediano_2025_clp", "menor", 5, "El monto mediano de las transferencias aproxima el costo inmobiliario; no es un precio de suelo por m²."),
+    (10, "ingreso_hogar_promedio_clp", "mayor", 5, "El ingreso del hogar aproxima la capacidad de pagar por el uso del recinto."),
+    (3, "pct_urbano", "mayor", 4, "La concentración urbana facilita reunir usuarios recurrentes."),
+    (75, "viviendas_autorizadas_2025", "mayor", 3, "Las viviendas autorizadas aproximan la expansión residencial futura."),
+    (361, "variacion_2002_2024_pct", "mayor", 3, "El crecimiento demográfico histórico complementa la estimación del mercado."),
+    (198, "trabajadores_dependientes", "mayor", 2, "El empleo local aproxima el público que se desplaza por trabajo."),
+    (40, "con_urgencia", "mayor", 2, "La oferta comunal de urgencias aporta contexto para la atención de lesiones."),
+    (212, "areas_verdes_con_mantencion_m2", "mayor", 1, "Las áreas verdes mantenidas describen el entorno recreativo de la comuna."),
+    (347, "afiliados_sistema_previsional", "mayor", 1, "La afiliación previsional complementa el contexto laboral de la comuna."),
+    (78, "hogares_2024", "mayor", 1, "Los hogares residentes complementan la estimación del público potencial."),
+    (5, "urbana_2017", "mayor", 1, "La población urbana histórica aporta una referencia secundaria de concentración."),
+    (19, "poblacion_estimada_2024", "mayor", 1, "Estimación secundaria de población para contextualizar la demanda."),
+)
+
+
+def criterios_de_pista(descripcion, scores, dic):
+    texto = descripcion.casefold()
+    if not re.search(r"\b(?:cancha|pista|club|academia|escuela)s?\b", texto) or not re.search(
+            r"\b(?:tenis|p[aá]del|f[uú]tbol|b[aá]squetbol|baloncesto|v[oó]leibol|voleibol)\b", texto):
+        return None
+    candidatos = []
+    for numero, clave, sentido, nivel, motivo in PISTAS:
+        if numero == 6 and re.search(r"\b(?:infantil|niños|niñas|escolar)\b", texto):
+            clave, motivo = "edad_0_14_2026", "Mide el grupo de edad al que se dirige la escuela deportiva."
+        if numero == 6 and re.search(r"\b(?:adultos mayores|tercera edad|personas mayores)\b", texto):
+            clave, motivo = "edad_65_mas_2026", "Estima el público mayor al que se dirige la actividad deportiva."
+        if numero == 10 and re.search(r"\b(?:gratis|gratuit[oa]s?)\b", texto):
+            nivel, motivo = 1, "Contexto económico secundario para un recinto gratuito."
+            if re.search(r"vulnerab|bajos ingresos|escasos recursos", texto):
+                sentido, motivo = "menor", "El proyecto gratuito declara como prioridad los hogares de menores ingresos."
+        candidatos.append((numero, clave, sentido, nivel, motivo))
+    if re.search(r"\b(?:combatir|reducir|atender) (?:la )?inseguridad alimentaria\b", texto):
+        candidatos.append((20, "inseguridad_alimentaria_pct", "mayor", 7,
+                           "El proyecto declara como destinatarios a hogares con inseguridad alimentaria."))
+    prioridades = {}
+    motivos = {}
+    for numero, clave, sentido, nivel, motivo in candidatos:
+        if clave not in dic.get(numero, {}):
+            continue
+        etiqueta = json.dumps([numero, clave, sentido])
+        afinidad = max(0, min(4, scores.get(etiqueta, 0)))
+        prioridades[etiqueta] = nivel * (1 + afinidad / 8)
+        motivos[numero] = motivo
+    if len(prioridades) < 15:
+        return None
+    fuentes = plan(prioridades, dic)
+    for f in fuentes:
+        f["indicadores"] = [dict(clave=f["clave"], sentido=f["sentido"], por_que=motivos[f["numero"]])]
+    return fuentes
+
+
 def sugerencia(descripcion, dic):
     ruta = DIRECTORIO/"planes.npz"
     modelo = cargar(ruta,ruta.stat().st_mtime_ns)
-    fuentes = plan(modelo.predecir(descripcion),dic)
+    scores = modelo.predecir(descripcion)
+    fuentes = criterios_de_pista(descripcion, scores, dic)
     refinador = DIRECTORIO/"indicadores_por_fuente.npz"
-    if refinador.exists():
-        fuentes = cargar_refinador(refinador, refinador.stat().st_mtime_ns).refinar(descripcion, fuentes, dic)
+    if fuentes is None:
+        fuentes = plan(scores, dic)
+        if refinador.exists():
+            fuentes = cargar_refinador(refinador, refinador.stat().st_mtime_ns).refinar(descripcion, fuentes, dic)
     from . import clima
     medidas = clima.indicadores_exterior(descripcion)
     if medidas and all(i["clave"] in dic.get(107,{}) for i in medidas):

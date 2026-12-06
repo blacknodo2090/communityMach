@@ -129,3 +129,28 @@ class VectoresTests(SimpleTestCase):
                          [("dias_lluvia_por_anio","menor"),("viento_medio_ms","menor")])
         self.assertEqual(clima.indicadores_exterior("Tenis bajo techo"),[])
         self.assertEqual(clima.indicadores_exterior("Escuela de windsurf")[1]["sentido"],"mayor")
+
+class SeleccionDeportivaTests(SimpleTestCase):
+    def test_cancha_de_tenis_prioriza_demanda_acceso_y_clima(self):
+        from .ia.selector_local import sugerencia
+
+        seleccion = sugerencia("Quiero una cancha de tenis descubierta fuera de Santiago.", vectores.leer_diccionario())
+        por_numero = {f["numero"]: f for f in seleccion}
+        self.assertEqual(len(por_numero), 15)
+        self.assertEqual(sum(f["peso"] for f in seleccion), 100)
+        self.assertNotIn(20, por_numero)
+        self.assertEqual(por_numero[218]["clave"], "dimension_accesibilidad")
+        self.assertEqual(por_numero[86]["sentido"], "menor")
+        self.assertEqual(por_numero[107]["peso"], 6)
+        self.assertEqual({i["clave"] for i in por_numero[107]["indicadores"]},
+                         {"dias_lluvia_por_anio", "viento_medio_ms"})
+
+    def test_los_criterios_responden_al_publico_y_al_objetivo(self):
+        from .ia.selector_local import criterios_de_pista
+
+        dic = vectores.leer_diccionario()
+        self.assertIsNone(criterios_de_pista("Residencia para adultos mayores", {}, dic))
+        propuesta = criterios_de_pista("Escuela de tenis infantil gratuita para reducir la inseguridad alimentaria", {}, dic)
+        por_numero = {f["numero"]: f for f in propuesta}
+        self.assertEqual(por_numero[6]["clave"], "edad_0_14_2026")
+        self.assertIn(20, por_numero)

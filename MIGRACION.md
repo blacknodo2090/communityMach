@@ -134,3 +134,9 @@ Si tienes configurada `CM_DATABASE_URL` o `DATABASE_URL`, abre primero una termi
 Se retiró el formulario simplificado de la primera demo. La portada y «Comparar comunas» siguen usando la interfaz original. El montaje prepara los archivos en una carpeta temporal del mismo volumen y publica el directorio completo al terminar. Una interrupción controlada limpia los archivos parciales y un destino existente se conserva. Se probaron ambos casos y el recálculo de un ranking ya iniciado.
 
 Los indicadores climáticos de promedio que carecen de días observados se tratan como datos faltantes, para evitar una división por cero. El iniciador de ngrok comprueba los requisitos locales, conserva el log de diagnóstico si falla el arranque y retira el log de una sesión cerrada con éxito.
+
+## 9. Ajuste local para pistas y canchas
+
+El selector reconoce un recinto deportivo por la descripción y combina señales de demanda, acceso y costo con las afinidades del modelo entrenado. Para otros proyectos conserva el selector general. En una cancha descubierta la lluvia y el viento conservan un peso conjunto de 6 %. La inseguridad alimentaria entra en el perfil deportivo únicamente si se identifica un objetivo alimentario explícito. La estimación es territorial y usa aproximaciones: la densidad mide concentración de población y el monto mediano de transferencias incluye distintos tipos de inmuebles.
+
+Al repetir el caso de tenis de la sección 6 mediante el formulario Django, el orden pasó a Rancagua (85,059), Viña del Mar (84,688), La Serena (84,328), Talca (83,987) y Temuco (83,829). Las cinco tuvieron cobertura del 100 % y el universo fue de 294 comunas. La comprobación se hizo con el selector local y sin invocar Inkling. Pasaron 39 pruebas. Este caso verifica el comportamiento del ajuste; su precisión comercial requeriría validación con demanda real.
