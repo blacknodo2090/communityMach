@@ -39,12 +39,14 @@ La copia comunal contiene únicamente las cuatro tablas territoriales. Las cuent
 
 ## 3. Cómo funciona Smart Match
 
-1. La empresa describe el proyecto. El selector local propone 15 vectores del diccionario y distribuye 100 puntos de ponderación. La casilla permite incluir la Región Metropolitana, excluida por defecto.
+1. La empresa describe el proyecto. El selector local prepara una propuesta y Django recupera dos ejemplos similares de cada uno de los dos conjuntos de 5.000. Inkling recibe el catálogo, esos ejemplos y la propuesta. Devuelve 15 vectores del diccionario con pesos enteros que suman 100. La casilla permite incluir la Región Metropolitana, excluida por defecto.
 2. Para actividades exteriores reconocidas, el selector reserva un peso moderado al clima. Incluye lluvia y viento. El período se obtiene de los meses o estaciones indicados en la descripción. Los intervalos pueden cruzar diciembre. Cuando no hay un período reconocible se usa el año completo.
 3. Para cada indicador se intenta resolver la observación de cada comuna en la copia de chile-hub. Los valores faltantes se buscan en la base comunal. El servidor compara valores disponibles con la dirección favorable del indicador y calcula su posición relativa. Los empates reciben la posición media.
 4. El ranking promedia los indicadores de cada vector y aplica los pesos de los vectores medidos en esa comuna. Muestra cinco comunas, cobertura y evidencia. Un puntaje alto con cobertura parcial debe leerse junto con los datos disponibles.
 
-Esta modalidad funciona sin claves de IA ni llamadas pagadas. Para el desarrollo con Inkling y LangSmith, las herramientas y los planes originales siguen en el repositorio. Configura credenciales propias fuera de Git.
+El comparador requiere una clave de Inkling en el servidor. Configura LLM_BASE_URL=https://inkling.velum.sh/v1 y LLM_API_KEY en el entorno, en el archivo que señale CM_IA_ENV o en %LOCALAPPDATA%/CommunityMatch/ia.env. Reinicia el proceso tras cambiar la configuración. Si falla la planificación remota, la web comunica el error. Los ejemplos de producción proceden de los 10.000 casos; para evaluaciones independientes se conservan los índices de entrenamiento separados. Las cifras de las secciones 6 y 9 corresponden al selector local anterior.
+
+La adaptación es por ejemplos recuperados durante cada consulta. El endpoint de inferencia no expuso la ruta estándar de ajuste fino al comprobarla. Para actualizar una instalación existente, prepara el código y los archivos de entrenamiento de la nueva revisión y conserva una copia privada de los datos de la instancia anterior.
 
 ## 4. Abrir en un celular mediante ngrok
 

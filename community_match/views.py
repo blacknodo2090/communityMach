@@ -117,10 +117,7 @@ def ia_fuentes(request):
         else:
             from .ia.indicadores_v2 import planificar_comparacion
             from .ia.recomendador import guardar_lista
-            if body.get("modo") == "candidato_planes":
-                resultado = planificar_comparacion(descripcion, candidato=True, incluir_santiago=incluir_santiago)
-            else:
-                resultado = planificar_comparacion(descripcion, incluir_santiago=incluir_santiago)
+            resultado = planificar_comparacion(descripcion, incluir_santiago=incluir_santiago)
     except FileNotFoundError:
         return api_response({"error": "Faltan archivos del catálogo o de entrenamiento V2 en este servidor."}, 503)
     except Exception:

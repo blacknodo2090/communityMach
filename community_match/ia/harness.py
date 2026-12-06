@@ -281,6 +281,8 @@ def crear_modelo(modelo: str = MODELO_POR_DEFECTO, tarea: Literal["analisis", "c
     nombre = modelo.split(":", 1)[1]
     opciones = {**ajustes_del_proveedor(proveedor, nombre, tarea), **extra}
     compatible = endpoint_compatible()
+    if nombre == "inkling-2-mini" and not compatible:
+        raise ErrorModelo("Configura LLM_BASE_URL y LLM_API_KEY para Inkling.")
     if proveedor == "openai" and compatible and "base_url" not in opciones:
         # Cualquier servidor que imite la API de OpenAI (Inkling, vLLM, LM Studio, OpenRouter...)
         base_url, clave = compatible

@@ -128,7 +128,7 @@
   const iaState={incluirSantiago:false,regiones:[],prioridad:'',pregunta:'',descripcion:'',resultado:null,error:'',cargando:false};
   function match(){
     const st=iaState;
-    root().innerHTML='<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">Inteligencia artificial</div><h1>Smart Match</h1><p>Describe tu proyecto y su público. Smart Match elige 15 vectores y asigna sus pesos. Verás las cinco comunas con mayor porcentaje de ajuste y los datos que explican su puntaje.</p></header>'+
+    root().innerHTML='<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">Inteligencia artificial</div><h1>Smart Match</h1><p>Describe tu proyecto y su público. Inkling 2 Mini consulta ejemplos de proyectos, elige 15 vectores y asigna sus pesos. Verás las cinco comunas con mayor porcentaje de ajuste y los datos que explican su puntaje.</p></header>'+
       '<form class="cm-card" id="cm-ia-form"><label for="cm-ia-desc">Descripción de tu empresa<textarea rows="7" id="cm-ia-desc" required minlength="30" maxlength="4000" placeholder="Por ejemplo: somos un jardín infantil privado para familias con niños de 0 a 5 años, de ingreso medio, y queremos abrir una sede en una comuna del sur de Chile."></textarea></label>'+
       '<label><input type="checkbox" id="cm-incluir-santiago"> Incluir comunas de la Región Metropolitana de Santiago</label>'+
       '<div class="cm-flex cm-gap"><button class="cm-btn" type="submit" id="cm-ia-go">Comparar comunas</button><span class="cm-caption" id="cm-ia-status" aria-live="polite"></span></div></form><div id="cm-ia-out" class="cm-gap" aria-live="polite"></div><section class="cm-card cm-gap" id="cm-comunas" aria-live="polite"></section></section>';

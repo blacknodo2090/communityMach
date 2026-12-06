@@ -8,6 +8,17 @@ from psycopg.conninfo import conninfo_to_dict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Las credenciales del servicio viven fuera del repositorio.
+from dotenv import dotenv_values
+
+archivo_ia = os.environ.get("CM_IA_ENV")
+if not archivo_ia and os.environ.get("LOCALAPPDATA"):
+    archivo_ia = Path(os.environ["LOCALAPPDATA"]) / "CommunityMatch" / "ia.env"
+if archivo_ia and Path(archivo_ia).is_file():
+    config_ia = dotenv_values(archivo_ia)
+    for nombre in ("LLM_BASE_URL", "LLM_API_KEY"):
+        if config_ia.get(nombre):
+            os.environ.setdefault(nombre, config_ia[nombre])
 ON_VERCEL = os.environ.get("VERCEL") == "1"
 DEBUG = not ON_VERCEL and os.environ.get("DJANGO_DEBUG", "1") == "1"
 secret_key = os.environ.get("DJANGO_SECRET_KEY")

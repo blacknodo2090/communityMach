@@ -156,22 +156,53 @@ def indice_planes(ruta, version):
         return indice_entrenamiento(json.loads(linea) for linea in archivo if linea.strip())
 
 
-def planificar_comparacion(descripcion, *, candidato=False, usar_selector_local=True, incluir_santiago=False):
+@lru_cache(maxsize=2)
+def indice_produccion(ruta, version):
+    """Ejemplos compactos de las tres particiones para inferencia, fuera de evaluación."""
+    indice = []
+    with ruta.open(encoding="utf-8-sig") as archivo:
+        for linea in archivo:
+            if not linea.strip():
+                continue
+            caso = json.loads(linea)
+            entrada, salida = caso["inputs"], caso["outputs"]
+            ejemplo = {"proyecto": entrada["descripcion_proyecto"]}
+            if "vectores" in salida:
+                ejemplo["vectores"] = [{k: v[k] for k in ("numero", "clave", "peso", "sentido")}
+                                      for v in salida["vectores"]]
+            else:
+                nombres = {v["id"]: v["indicador"] for v in entrada["vectores_candidatos"]}
+                ejemplo["prioridades"] = [(nombres[e["id_vector"]], e["peso_pct"])
+                                         for e in salida["evaluaciones"] if e["peso_pct"] > 0]
+            indice.append((palabras(entrada), ejemplo))
+    return indice
+
+
+def planificar_comparacion(descripcion, *, candidato=None, usar_selector_local=True, incluir_santiago=False):
     from .recomendador import catalogo
 
-    indice = indice_web(ARCHIVO, ARCHIVO.stat().st_mtime_ns, CASOS_CLIMA.stat().st_mtime_ns)
-    ejemplos = []
-    for _, caso in cercanos(indice, {"descripcion_proyecto": descripcion})[:2]:
-        nombres = {v["id"]: v["indicador"] for v in caso["inputs"]["vectores_candidatos"]}
-        ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
-            prioridades=[(nombres[e["id_vector"]], e["peso_pct"]) for e in caso["outputs"]["evaluaciones"]
-                         if e["peso_pct"] > 0]))
-    if candidato:
-        ruta = ARCHIVO.with_name("pruebas_15_vectores.jsonl")
-        planes = indice_planes(ruta, ruta.stat().st_mtime_ns)
-        for _, caso in cercanos(planes, {"descripcion_proyecto": descripcion})[:2]:
+    if candidato is None:
+        entrada_proyecto = {"descripcion_proyecto": descripcion}
+        ejemplos = []
+        for ruta in (ARCHIVO, ARCHIVO.with_name("pruebas_15_vectores.jsonl")):
+            indice = indice_produccion(ruta, ruta.stat().st_mtime_ns)
+            for _, ejemplo in cercanos(indice, entrada_proyecto)[:2]:
+                ejemplos.append(ejemplo)
+    else:
+        # Las evaluaciones explícitas conservan la separación por partición.
+        indice = indice_web(ARCHIVO, ARCHIVO.stat().st_mtime_ns, CASOS_CLIMA.stat().st_mtime_ns)
+        ejemplos = []
+        for _, caso in cercanos(indice, {"descripcion_proyecto": descripcion})[:2]:
+            nombres = {v["id"]: v["indicador"] for v in caso["inputs"]["vectores_candidatos"]}
             ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
-                vectores=[{k:v[k] for k in ("numero","clave","peso","sentido")} for v in caso["outputs"]["vectores"]]))
+                prioridades=[(nombres[e["id_vector"]], e["peso_pct"]) for e in caso["outputs"]["evaluaciones"]
+                             if e["peso_pct"] > 0]))
+        if candidato:
+            ruta = ARCHIVO.with_name("pruebas_15_vectores.jsonl")
+            planes = indice_planes(ruta, ruta.stat().st_mtime_ns)
+            for _, caso in cercanos(planes, {"descripcion_proyecto": descripcion})[:2]:
+                ejemplos.append(dict(proyecto=caso["inputs"]["descripcion_proyecto"],
+                    vectores=[{k:v[k] for k in ("numero","clave","peso","sentido")} for v in caso["outputs"]["vectores"]]))
     df = catalogo()
     diccionario = vectores.leer_diccionario()
     fuentes = {n: harness.etiqueta_fila(df.loc[n]) for n in diccionario}
@@ -247,5 +278,5 @@ def planificar_comparacion(descripcion, *, candidato=False, usar_selector_local=
             else:
                 etiquetas.append(diccionario[107][ind["clave"]]["descripcion"])
         fila["indicador"] = " · ".join(etiquetas)
-    return dict(perfil_resumen=plan.perfil_resumen, recomendaciones=filas, regiones=plan.regiones, faltan_regiones=plan.faltan_regiones,
+    return dict(modelo="inkling-2-mini", ejemplos_consultados=len(ejemplos), perfil_resumen=plan.perfil_resumen, recomendaciones=filas, regiones=plan.regiones, faltan_regiones=plan.faltan_regiones,
                 fuentes=[f["nombre"] for f in filas], como_comparar=alcance)

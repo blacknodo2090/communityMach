@@ -1,7 +1,6 @@
 """Ranking reproducible de comunas usando exclusivamente observaciones cargadas."""
 import json
 import math
-import os
 from collections import defaultdict
 from fractions import Fraction
 from itertools import groupby
@@ -154,7 +153,7 @@ def explicar(descripcion, ranking):
          "según el aporte ponderado de los vectores y qué limitación de cobertura importa. Usa solo la evidencia recibida. No alteres los puestos, no "
          "atribuyas causalidad, rentabilidad ni demanda garantizada. Si citas clima, identifica su período histórico. Devuelve cada id una vez."),
         ("human", "Proyecto: {proyecto}\nRanking calculado por el servidor: {evidencia}")])
-    modelo = harness.crear_modelo(os.getenv("MODELO", harness.MODELO_POR_DEFECTO), "analisis")
+    modelo = harness.crear_modelo("openai:inkling-2-mini", "analisis")
     cadena = harness.cadena_estructurada(prompt, modelo, Lectura, "explicacion_comunas")
     lectura = cadena.invoke(dict(proyecto=descripcion, evidencia=json.dumps(filas, ensure_ascii=False)))
     textos = {c.id: c.explicacion.strip() for c in lectura.comunas}

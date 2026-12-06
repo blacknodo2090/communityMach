@@ -1,5 +1,6 @@
 """Prepara una instancia portátil de Community Match en un directorio nuevo."""
 import argparse
+from contextlib import closing
 import os
 import secrets
 import shutil
@@ -16,12 +17,16 @@ TABLAS = ("region", "comuna", "fuente", "dato_comunal")
 
 def copiar_aplicacion(app):
     archivos = ["manage.py", "servir_demo.py", "community_match/templates/index.html",
-                "community_match/seed.json", "datos-locales/chile-hub/indicadores.json"]
+                "community_match/seed.json", "datos-locales/chile-hub/indicadores.json",
+                "community_match/datos/comunas_de_chile.md", "community_match/ia/evaluacion/clima_v2.jsonl",
+                "datos-locales/entrenamiento/community_match_5000_completo.jsonl",
+                "datos-locales/entrenamiento/pruebas_15_vectores.jsonl"]
     for nombre in ("__init__", "wsgi", "settings", "settings_demo", "demo_publica", "models",
                    "comunas", "services", "storage", "views", "urls"):
         archivos.append(f"community_match/{nombre}.py")
     for nombre in ("__init__.py", "comparacion.py", "selector_local.py", "clima.py", "chile_hub.py",
-                   "vectores.py", "harness.py", "diccionario_indicadores.json"):
+                   "vectores.py", "harness.py", "diccionario_indicadores.json", "indicadores_v2.py",
+                   "recomendador.py", "catalogo_chile.md"):
         archivos.append("community_match/ia/" + nombre)
     for nombre in ("planes.npz", "indicadores_por_fuente.npz"):
         archivos.append("datos-locales/entrenamiento/selector_local/" + nombre)
@@ -35,7 +40,7 @@ def copiar_aplicacion(app):
 
 
 def importar_tablas(base, original):
-    with sqlite3.connect(base, uri=True) as db:
+    with closing(sqlite3.connect(base, uri=True)) as db, db:
         db.execute("ATTACH DATABASE ? AS original", (original.as_uri() + "?mode=ro",))
         db.execute("PRAGMA foreign_keys=ON")
         for tabla in TABLAS:

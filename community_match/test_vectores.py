@@ -86,14 +86,15 @@ class VectoresTests(SimpleTestCase):
         repetido.vectores[-1] = repetido.vectores[-2]
         cadena = Mock()
         cadena.invoke.side_effect = [repetido, valido]
-        with patch.object(indicadores_v2, "ARCHIVO", vectores.DICCIONARIO), \
-             patch.object(indicadores_v2, "indice_web", return_value=[]), \
-             patch("community_match.ia.selector_local.sugerencia", return_value=[v.model_dump() for v in seleccion]) as selector, \
+        with patch("community_match.ia.selector_local.sugerencia", return_value=[v.model_dump() for v in seleccion]) as selector, \
              patch.object(harness, "crear_modelo") as modelo, \
              patch.object(harness, "cadena_estructurada", return_value=cadena):
             resultado = indicadores_v2.planificar_comparacion("Residencia de adultos mayores")
         selector.assert_called_once_with("Residencia de adultos mayores", self.dic)
         import json
+        ejemplos = json.loads(cadena.invoke.call_args.args[0]["ejemplos"])
+        self.assertEqual(sum("prioridades" in e for e in ejemplos), 2)
+        self.assertEqual(sum("vectores" in e for e in ejemplos), 2)
         propuesta = json.loads(cadena.invoke.call_args.args[0]["propuesta_local"])
         self.assertEqual(len({v["numero"] for v in propuesta}), 15)
         self.assertEqual(sum(v["peso"] for v in propuesta), 100)
