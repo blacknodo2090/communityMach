@@ -160,7 +160,7 @@ class PlanComparador(PlanProyecto):
     vectores: list[VectorProyecto] = Field(min_length=10, max_length=10)
 
 
-def seleccionar_diez(descripcion, incluir_santiago):
+def seleccionar_diez(descripcion, incluir_santiago, *, instrucciones_evaluacion=""):
     from .recomendador import catalogo
     from ..comunas import LISTA_COMUNAS, leer_lista_comunas
 
@@ -183,13 +183,13 @@ def seleccionar_diez(descripcion, incluir_santiago):
          "sin inventar correlaciones estadísticas. Evita duplicar una misma señal. Para cada vector asigna "
          "peso entero positivo (suma 100), sentido mayor o menor y una explicación breve de su importancia, "
          "su dirección y cualquier aproximación. Considera exposición y meses de operación en Chile. "
-         "No elijas comunas. Regiones válidas: {regiones}. {alcance}"),
+         "No elijas comunas. Regiones válidas: {regiones}. {alcance}{instrucciones_evaluacion}"),
         ("human", "Proyecto: {descripcion}\nCatálogo completo: {catalogo}\nCorrecciones: {correcciones}")])
     modelo = harness.crear_modelo("openai:inkling-2-mini")
     cadena = harness.cadena_estructurada(prompt, modelo, PlanComparador, "seleccion_diez")
     entrada = dict(descripcion=descripcion, catalogo=json.dumps(catalogo_completo, ensure_ascii=False),
                    regiones=regiones, alcance="Incluye la RM." if incluir_santiago else "Excluye la RM.",
-                   elegibles=sorted(dic), correcciones="")
+                   elegibles=sorted(dic), correcciones="", instrucciones_evaluacion=instrucciones_evaluacion)
     for intento in range(3):
         try:
             plan = cadena.invoke(entrada)
