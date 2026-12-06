@@ -1,0 +1,32 @@
+{
+  "experimento": "Inkling-V2-base-f962f0e9",
+  "dataset": "a5d39345-5211-46c9-9219-cf8255d363ca",
+  "casos": [
+    {
+      "id": "CLIMA-005",
+      "error": true,
+      "metricas": {
+        "validez": 0,
+        "recall_10": 0.0,
+        "ndcg_10": 0.0,
+        "error_peso_pp": 100.0
+      }
+    },
+    {
+      "id": "CLIMA-004",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 1.0,
+        "ndcg_10": 1.0,
+        "error_peso_pp": 15.0
+      }
+    }
+  ],
+  "medias": {
+    "validez": 0.5,
+    "recall_10": 0.5,
+    "ndcg_10": 0.5,
+    "error_peso_pp": 57.5
+  }
+}

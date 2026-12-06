@@ -42,7 +42,19 @@ function authenticated(fn){if(needUser())fn();}
 const idSame = (a,b)=>String(a)===String(b);
 function own(post){return cm().user && idSame(post.ownerId,cm().user.id);}
 function chip(p){return '<span class="mk-chip" style="--accent:'+colors[Math.max(0,categories.indexOf(p.category))]+'">'+icon(p.category)+safe(p.category)+'</span>';}
-function card(p,saved){const mark=saved.some(id=>idSame(id,p.id));return '<article class="mk-card"><div class="mk-row">'+chip(p)+'<button class="mk-icon mk-save" aria-pressed="'+mark+'" aria-label="'+(mark?'Quitar de guardadas':'Guardar oportunidad')+'" data-save="'+safe(p.id)+'">'+icon('saved')+'</button></div><h3><button data-detail="'+safe(p.id)+'">'+safe(p.title)+'</button></h3><p>'+safe(p.org)+'</p><div class="mk-place">'+icon('pin')+safe(p.location)+' · '+safe(p.region)+'</div><footer><span>'+safe(p.status)+'</span><time>'+fmtDate(p.date)+'</time></footer></article>';}
+function card(p,saved,marketplace=false){
+ const mark=saved.some(id=>idSame(id,p.id));
+ const status=safe(p.status);
+ const place=marketplace
+  ? `<span><strong>${safe(p.location)}</strong><small>${safe(p.region)}</small></span>`
+  : `${safe(p.location)} · ${safe(p.region)}`;
+ return `<article class="mk-card">
+  <div class="mk-row">${chip(p)}<button class="mk-icon mk-save" aria-pressed="${mark}" aria-label="${mark?'Quitar de guardadas':'Guardar oportunidad'}" data-save="${safe(p.id)}">${icon('saved')}</button></div>
+  <h3><button data-detail="${safe(p.id)}">${safe(p.title)}</button></h3><p>${safe(p.org)}</p>
+  <div class="mk-place">${icon('pin')}${place}</div>
+  <footer><span data-post-status="${status}">${status}</span><time>${fmtDate(p.date)}</time></footer>
+ </article>`;
+}
 function bindCards(root, posts, saved, refresh){
  $$('[data-detail]',root).forEach(n=>n.onclick=()=>details(posts.find(p=>idSame(p.id,n.dataset.detail)),posts,refresh));
  $$('[data-save]',root).forEach(n=>asyncClick(n,async()=>{if(!needUser())return;const next=await api('/saved/'+encodeURIComponent(n.dataset.save),{method:'POST',body:{}});saved.splice(0,saved.length,...next);refresh();notice(saved.some(id=>idSame(id,n.dataset.save))?'Oportunidad guardada.':'Oportunidad retirada de guardadas.')}));
@@ -59,19 +71,51 @@ function details(p,posts,refresh){
 function formSubmit(root,handler){
  const form=$('form',root);form.onsubmit=async e=>{e.preventDefault();const submit=$('button[type=submit],button.btn:last-of-type',form)||$('button.btn',form);if(submit.disabled)return;submit.disabled=true;const error=$('.mk-error',form);if(error)error.textContent='';try{await handler(Object.fromEntries(new FormData(form)),form)}catch(err){if(error)error.textContent=err.message;else notice(err.message)}finally{submit.disabled=false}};
 }
-const state={query:'',category:'',region:'',sort:'Recientes',savedOnly:false};
+const defaultFilters={query:'',category:'',region:'',sort:'Recientes',savedOnly:false};
+const state={...defaultFilters};
 function listings(voice=false, mine=false){
  return page(async()=>Promise.all([api('/posts'),cm().user?api('/saved'):[]]),(root,[all,saved])=>{
  const posts=all.filter(p=>(!voice || p.kind==='voice') && (!mine || own(p)));
  const canCreate=!voice || cm().user?.role==='comunidad' || !cm().user;
+ const marketplace=!voice&&!mine;
  const labels=mine?['Área de trabajo','Mis publicaciones','Gestiona tus convocatorias, necesidades y recursos.']:voice?['Participación comunitaria','Voz del Territorio','Necesidades identificadas por las organizaciones que viven y trabajan en el territorio.']:['Red de colaboración','Marketplace','Encuentra organizaciones, recursos y oportunidades en el territorio.'];
- const params=(voice||mine)?{query:'',category:'',region:'',sort:'Recientes',savedOnly:false}:state;
- root.innerHTML=head(...labels,canCreate?button(voice?'Registrar problemática':'Publicar oportunidad','new'):'')+demo+'<section class="mk-tools"><label class="mk-grow">Buscar<input type="search" placeholder="Título, organización o comuna" aria-label="Buscar oportunidades"></label><label>Categoría<select name="category"><option value="">Todas las categorías</option>'+options(categories,params.category)+'</select></label><label>Región<select name="region"><option value="">Todas las regiones</option>'+options([...new Set(posts.map(p=>p.region).filter(Boolean))].sort(),params.region)+'</select></label><label>Orden<select name="sort">'+options(['Recientes','Más antiguas','Título A–Z'],params.sort)+'</select></label></section><div class="mk-row"><p class="mk-count" aria-live="polite"></p>'+(!mine?'<label class="mk-check"><input type="checkbox" '+(params.savedOnly?'checked':'')+'> Solo guardadas</label>':'')+'</div><div class="mk-grid"></div>';
+ const params=marketplace?state:{...defaultFilters};
+ const regions=[...new Set(posts.map(p=>p.region).filter(Boolean))].sort();
+ if(params.region&&!regions.includes(params.region))params.region=defaultFilters.region;
+ if(!cm().user)params.savedOnly=false;
+ root.classList.toggle('mk-marketplace',marketplace);
+ root.innerHTML=head(...labels,canCreate?button(voice?'Registrar problemática':'Publicar oportunidad','new'):'')+demo+`
+  <section class="mk-tools">
+   <label class="mk-grow">Buscar<input type="search" placeholder="Título, organización o comuna" aria-label="Buscar oportunidades"></label>
+   <label>Categoría<select name="category"><option value="">Todas las categorías</option>${options(categories,params.category)}</select></label>
+   <label>Región<select name="region"><option value="">Todas las regiones</option>${options(regions,params.region)}</select></label>
+   <label>Orden<select name="sort">${options(['Recientes','Más antiguas','Título A–Z'],params.sort)}</select></label>
+  </section>
+  <div class="mk-row">
+   <div class="mk-list-actions"><p class="mk-count" aria-live="polite"></p>${marketplace?'<button class="mk-link" data-act="clear" hidden>Limpiar filtros</button>':''}</div>
+   ${mine?'':`<label class="mk-check"><input type="checkbox" ${params.savedOnly?'checked':''}> Solo guardadas</label>`}
+  </div>
+  <div class="mk-grid"></div>`;
  const query=$('[type=search]',root);query.value=params.query;
+ const selects=$$('.mk-tools select',root);
+ const chk=$('[type=checkbox]',root);
+ const clear=$('[data-act=clear]',root);
  const render=()=>{let items=posts.filter(p=>(!params.category||p.category===params.category)&&(!params.region||p.region===params.region)&&(!params.savedOnly||saved.some(id=>idSame(id,p.id)))&&norm([p.title,p.org,p.location,p.region,p.description].join(' ')).includes(norm(params.query)));items.sort((a,b)=>params.sort==='Título A–Z'?a.title.localeCompare(b.title,'es'):((params.sort==='Recientes'?-1:1)*(new Date(a.date)-new Date(b.date))));$('.mk-count',root).textContent=items.length+' '+(items.length===1?'publicación':'publicaciones');
- const grid=$('.mk-grid',root);grid.innerHTML=items.length?items.map(p=>'<div>'+card(p,saved)+(mine?'<label class="mk-status">Estado<select data-status="'+safe(p.id)+'">'+options(['Abierta','En evaluación','Cerrada'],p.status)+'</select></label>':'')+'</div>').join(''):empty('No hay publicaciones para estos filtros.');
+ if(clear)clear.hidden=Object.keys(defaultFilters).every(key=>params[key]===defaultFilters[key]);
+ const grid=$('.mk-grid',root);grid.innerHTML=items.length?items.map(p=>'<div>'+card(p,saved,marketplace)+(mine?'<label class="mk-status">Estado<select data-status="'+safe(p.id)+'">'+options(['Abierta','En evaluación','Cerrada'],p.status)+'</select></label>':'')+'</div>').join(''):empty('No hay publicaciones para estos filtros.');
  bindCards(grid,all,saved,render);$$('[data-status]',grid).forEach(n=>n.onchange=async()=>{n.disabled=true;const p=posts.find(x=>idSame(x.id,n.dataset.status));try{await api('/posts/'+encodeURIComponent(p.id),{method:'PATCH',body:{status:n.value}});p.status=n.value;render();notice('Estado actualizado.')}catch(e){n.value=p.status;notice(e.message)}finally{n.disabled=false}})};
- query.oninput=()=>{params.query=query.value;render()};$$('select[name]',root).forEach(n=>n.onchange=()=>{params[n.name]=n.value;render()});const chk=$('[type=checkbox]',root);if(chk)chk.onchange=()=>{if(chk.checked&&!cm().user){chk.checked=false;go('login');return}params.savedOnly=chk.checked;render()};const add=$('[data-act=new]',root);if(add)add.onclick=()=>authenticated(()=>publication(voice,()=>listings(voice,mine)));render();
+ query.oninput=()=>{params.query=query.value;render()};
+ selects.forEach(n=>n.onchange=()=>{params[n.name]=n.value;render()});
+ if(chk)chk.onchange=()=>{if(chk.checked&&!cm().user){chk.checked=false;go('login');return}params.savedOnly=chk.checked;render()};
+ if(clear)clear.onclick=()=>{
+  Object.assign(params,defaultFilters);
+  query.value=params.query;
+  selects.forEach(select=>{select.value=params[select.name]});
+  chk.checked=params.savedOnly;
+  render();
+  query.focus();
+ };
+ const add=$('[data-act=new]',root);if(add)add.onclick=()=>authenticated(()=>publication(voice,()=>listings(voice,mine)));render();
  });
 }
 const territories={
@@ -141,5 +185,5 @@ function dashboard(){
  $$('[data-route]',root).forEach(n=>n.onclick=()=>route(n.dataset.route));$('[data-act=map]',root).onclick=()=>go('explore');$('[data-act=match]',root).onclick=()=>go('match');$('[data-act=new]',root).onclick=()=>publication(u.role==='comunidad',dashboard);bindCards(root,posts,saved,dashboard);
  });
 }
-window.market={marketplace:()=>listings(),voice:()=>listings(true),posts:()=>{if(needUser())return listings(false,true)},collabs,messages,settings,dashboard,notifications:notify};
+window.market={marketplace:()=>listings(),voice:()=>listings(true),posts:()=>{if(needUser())return listings(false,true)},collabs,messages,settings,dashboard,notifications:notify,resetSavedFilter(){state.savedOnly=false}};
 })();

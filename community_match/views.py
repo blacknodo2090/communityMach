@@ -1,15 +1,18 @@
 import json
 import logging
+from uuid import uuid4
+from django.core.cache import cache
 
 from django.conf import settings
 from django.core.exceptions import RequestDataTooBig
-from django.db import DatabaseError
+from django.db import DatabaseError, connection
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_POST, require_safe
 
+from .comunas import comunas_adheridas
 from .services import ApiError, Community
 from .storage import with_state
 
@@ -52,6 +55,94 @@ def read_body(request):
     return body
 
 
+COMUNAS_NO_DISPONIBLES = "La lista de comunas aún no está disponible en este servidor."
+
+
+@require_safe
+def comunas(request):
+    """Comunas adheridas, agrupadas por región. Por ahora solo existe en la base local."""
+    if connection.vendor != "sqlite":
+        return api_response({"error": COMUNAS_NO_DISPONIBLES}, 503)
+    try:
+        return api_response(comunas_adheridas(excluir_santiago=request.GET.get("ambito") == "match"))
+    except DatabaseError:  # p. ej. falta correr migrate
+        logger.exception("No se pudo leer la lista de comunas.")
+        return api_response({"error": COMUNAS_NO_DISPONIBLES}, 503)
+
+
+@require_POST
+def ia_fuentes(request):
+    """Smart Match con IA: recibe la descripción de la empresa y devuelve los nombres
+    de las 15 fuentes del catálogo que más le sirven."""
+    try:
+        body = read_body(request)
+        descripcion = str(body.get("descripcion", "")).strip()
+    except ApiError as error:
+        return api_response({"error": str(error)}, error.status)
+    if len(descripcion) < 30:
+        return api_response({"error": "Describe tu empresa con un poco más de detalle."}, 400)
+    if len(descripcion) > 4000:
+        return api_response({"error": "La descripción no puede superar los 4.000 caracteres."}, 400)
+    incluir_santiago = body.get("incluir_santiago", False)
+    if type(incluir_santiago) is not bool:
+        return api_response({"error":"La opción de Santiago debe ser verdadera o falsa."}, 400)
+    local = getattr(settings, "SMART_MATCH_LOCAL", False)
+    if not local and body.get("modo") == "indicadores_v2":
+        try:
+            from .ia.indicadores_v2 import analizar
+            return api_response(analizar(descripcion))
+        except FileNotFoundError:
+            return api_response({"error": "El conjunto V2 no está instalado en este servidor."}, 503)
+        except Exception:
+            logger.exception("No se completó la evaluación de indicadores V2.")
+            return api_response({"error": "Inkling no pudo completar la evaluación de indicadores."}, 502)
+    try:
+        from .ia import comparacion
+        if local:
+            from .demo_publica import plan_local
+            resultado = plan_local(descripcion)
+        else:
+            from .ia.indicadores_v2 import planificar_comparacion
+            from .ia.recomendador import guardar_lista
+            if body.get("modo") == "candidato_planes":
+                resultado = planificar_comparacion(descripcion, candidato=True, incluir_santiago=incluir_santiago)
+            else:
+                resultado = planificar_comparacion(descripcion, incluir_santiago=incluir_santiago)
+    except FileNotFoundError:
+        return api_response({"error": "Faltan archivos del catálogo o de entrenamiento V2 en este servidor."}, 503)
+    except Exception:
+        logger.exception("La IA de Smart Match no pudo completar el análisis.")
+        return api_response({"error": "La IA no pudo completar el análisis. Intenta de nuevo en un momento."}, 502)
+    if resultado.get("faltan_regiones"):
+        return api_response({"aclaracion":"¿Qué regiones quieres comparar? Añade sus nombres a la descripción."})
+    if not local:
+        try:
+            ruta = guardar_lista(resultado["recomendaciones"], descripcion)  # lista interna de vectores a investigar
+            logger.info("Lista de vectores guardada en %s", ruta)
+        except OSError:
+            logger.warning("No se pudo guardar la lista de vectores en un .txt.", exc_info=True)
+    try:
+        muestra = comparacion.cargar_observaciones(resultado["recomendaciones"], incluir_santiago=incluir_santiago)
+        ranking = comparacion.comparar(resultado["recomendaciones"], instantanea=muestra, regiones=resultado.get("regiones", []))
+        token = uuid4().hex
+        cache.set("smart-match:" + token, (descripcion, resultado, muestra), timeout=3600)
+        resultado["analisis"] = token
+        resultado["regiones_disponibles"] = sorted({region for _,region in muestra[2].values()})
+    except DatabaseError:
+        logger.exception("No se pudieron comparar los datos comunales.")
+        return api_response({"error": "La base de datos comunales no está disponible."}, 503)
+    if ranking["comunas"] and not getattr(settings, "SMART_MATCH_LOCAL", False):
+        try:
+            motivos = comparacion.explicar(descripcion, ranking["comunas"])
+            for comuna in ranking["comunas"]:
+                comuna["explicacion"] = motivos[comuna["id"]]
+        except Exception:
+            logger.exception("No se pudo redactar la explicación del ranking.")
+            ranking["aviso"] = "La explicación de la IA no está disponible. Puedes consultar los datos del cálculo."
+    resultado["comparacion"] = ranking
+    return api_response(resultado)
+
+
 def api(request, route, key=None):
     if not settings.COMMUNITY_DATABASE_READY:
         return api_response({"error": "La API requiere una conexión a la base de datos."}, 503)
@@ -78,3 +169,53 @@ def api(request, route, key=None):
             secure=settings.SESSION_COOKIE_SECURE or request.is_secure(),
         )
     return response
+
+
+@require_POST
+def ajustar_analisis(request):
+    from .ia import comparacion
+    try:
+        body = read_body(request)
+    except ApiError as exc:
+        return api_response({"error": str(exc)}, exc.status)
+    token = body.get("analisis")
+    original = cache.get("smart-match:" + token) if isinstance(token, str) and len(token) == 32 else None
+    if original is None:
+        return api_response({"error": "La sesión de comparación venció. Vuelve a comparar el proyecto."}, 410)
+    descripcion, resultado, muestra = original
+    regiones = body.get("regiones", [])
+    disponibles = sorted({region for _,region in muestra[2].values()})
+    if not isinstance(regiones,list) or any(not isinstance(r,str) or r not in disponibles for r in regiones):
+        return api_response({"error":"Selecciona regiones del análisis."}, 400)
+    fuentes = resultado["recomendaciones"]
+    prioridad = body.get("prioridad")
+    if prioridad is not None:
+        if type(prioridad) is not int or prioridad not in {f["numero"] for f in fuentes}:
+            return api_response({"error":"Selecciona un vector del análisis."}, 400)
+        # Doblar la prioridad y normalizar a 100 con el método del mayor resto.
+        brutos = [f["peso"] * (2 if f["numero"] == prioridad else 1) for f in fuentes]
+        total = sum(brutos)
+        pesos = [max(1, 100*w//total) for w in brutos]
+        while sum(pesos) < 100:
+            i = max(range(len(pesos)), key=lambda j:100*brutos[j]-pesos[j]*total)
+            pesos[i] += 1
+        while sum(pesos) > 100:
+            i = min((j for j,p in enumerate(pesos) if p>1), key=lambda j:100*brutos[j]-pesos[j]*total)
+            pesos[i] -= 1
+        fuentes = sorted([dict(f, peso=w) for f,w in zip(fuentes,pesos)],key=lambda f:-f["peso"])
+        for i,f in enumerate(fuentes,1):
+            f["puesto"] = i
+    ranking = comparacion.comparar(fuentes, instantanea=muestra, regiones=regiones)
+    pregunta = body.get("pregunta", "")
+    if not isinstance(pregunta,str) or len(pregunta)>1000:
+        return api_response({"error":"La pregunta debe tener hasta 1.000 caracteres."},400)
+    if ranking["comunas"] and not getattr(settings, "SMART_MATCH_LOCAL", False):
+        try:
+            contexto = descripcion + ("\nPregunta sobre estos resultados: " + pregunta if pregunta else "")
+            motivos = comparacion.explicar(contexto,ranking["comunas"])
+            for comuna in ranking["comunas"]:
+                comuna["explicacion"] = motivos[comuna["id"]]
+        except Exception:
+            ranking["aviso"] = "Consulta los datos del cálculo. La explicación no está disponible."
+    return api_response(dict(resultado, analisis=token, regiones_disponibles=disponibles, recomendaciones=fuentes,
+                             fuentes=[f["nombre"] for f in fuentes], comparacion=ranking, ajuste_manual=prioridad is not None))

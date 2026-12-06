@@ -1,0 +1,83 @@
+{
+  "experimento": "Inkling-V2-base-e3596357",
+  "dataset": "cea85e26-0fab-490d-9930-588bc91c0ea5",
+  "casos": [
+    {
+      "id": "CM-0794",
+      "error": false,
+      "uso": {
+        "segundos": 9.59974279999733,
+        "entrada": 1346,
+        "salida": 5531
+      },
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.8,
+        "ndcg_10": 0.7854311372434726,
+        "error_peso_pp": 2.5833333333333335
+      }
+    },
+    {
+      "id": "CM-V2-3347",
+      "error": true,
+      "uso": null,
+      "metricas": {
+        "validez": 0,
+        "recall_10": 0.0,
+        "ndcg_10": 0.0,
+        "error_peso_pp": 100.0
+      }
+    },
+    {
+      "id": "CM-V2-3457",
+      "error": false,
+      "uso": {
+        "segundos": 14.19662880001124,
+        "entrada": 2998,
+        "salida": 4871
+      },
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.6,
+        "ndcg_10": 0.7507727412102122,
+        "error_peso_pp": 5.36
+      }
+    },
+    {
+      "id": "CM-V2-3325",
+      "error": false,
+      "uso": {
+        "segundos": 15.360916300007375,
+        "entrada": 3066,
+        "salida": 5769
+      },
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.6,
+        "ndcg_10": 0.3128915410124789,
+        "error_peso_pp": 5.2
+      }
+    },
+    {
+      "id": "CM-V2-3482",
+      "error": false,
+      "uso": {
+        "segundos": 11.018741200008662,
+        "entrada": 3011,
+        "salida": 5364
+      },
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.5,
+        "ndcg_10": 0.7471417279556041,
+        "error_peso_pp": 4.0
+      }
+    }
+  ],
+  "medias": {
+    "validez": 0.8,
+    "recall_10": 0.5,
+    "ndcg_10": 0.5192474294843535,
+    "error_peso_pp": 23.428666666666665
+  }
+}

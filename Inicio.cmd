@@ -13,6 +13,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 if not defined CM_DATABASE_URL if not defined DATABASE_URL (
   ".venv\Scripts\python.exe" manage.py migrate || exit /b 1
+  ".venv\Scripts\python.exe" manage.py crear_perfiles_comunas || exit /b 1
 )
 echo Abre http://127.0.0.1:4173 en tu navegador.
 ".venv\Scripts\python.exe" manage.py runserver 127.0.0.1:4173

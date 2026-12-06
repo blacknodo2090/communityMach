@@ -6,8 +6,15 @@ __pycache__/
 staticfiles/
 node_modules/
 dist/
-datos-locales/
+datos-locales/*
+!datos-locales/chile-hub/
+!datos-locales/entrenamiento/
 .env
 .env.*
 .vercel/
 supabase/.temp/
+
+.instancia*/
+.backup-communityMach*/
+*.key
+*.env

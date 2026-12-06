@@ -1,0 +1,49 @@
+{
+  "casos": 523,
+  "decisiones": 7845,
+  "familias": 27,
+  "huellas": {
+    "planes.npz": "d5a7c84b073b054d8e3ec99afb4536020d9e9cc9a4e79d61fbc3468377848699",
+    "indicadores_por_fuente.npz": "c0bb546784a42e4d72ca6a1dc81882091e79809f774462d7419a72fca8e0816e",
+    "pruebas_15_vectores.jsonl": "815e5f7add83634f4f9e804c5cb8de70b45fdc0b7a0c18e30afe4f836b961120"
+  },
+  "orden_metricas": [
+    "fuente",
+    "fuente_indicador",
+    "fuente_indicador_direccion"
+  ],
+  "anterior": [
+    7151,
+    3958,
+    3945
+  ],
+  "ajustado": [
+    7151,
+    4003,
+    3996
+  ],
+  "aciertos_ganados": [
+    0,
+    128,
+    128
+  ],
+  "aciertos_perdidos": [
+    0,
+    83,
+    77
+  ],
+  "IC95_diferencia_pp_bootstrap_familias": [
+    [
+      0.0,
+      0.035724057064686385,
+      0.136332651670075
+    ],
+    [
+      0.0,
+      1.1024643320363166,
+      1.1640313195015681
+    ]
+  ],
+  "remuestreos": 20000,
+  "semilla": 2026
+}

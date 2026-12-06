@@ -1,0 +1,36 @@
+{
+  "community_match_5000_completo.jsonl": {
+    "sha256": "5b95e62b9557e956be23107e87f8863fb570a0043b44f726c815ac6a9cb98fd8",
+    "casos": 5000,
+    "pares": 123760,
+    "particiones": {
+      "entrenamiento": 4000,
+      "test": 500,
+      "validacion": 500
+    },
+    "familias": 450,
+    "familias_cruzadas": 0,
+    "descartes": 0,
+    "validacion_tfidf_1nn": {
+      "recall_10": 0.513,
+      "ndcg_10": 0.5342078222178261
+    }
+  },
+  "pruebas_15_vectores.jsonl": {
+    "sha256": "815e5f7add83634f4f9e804c5cb8de70b45fdc0b7a0c18e30afe4f836b961120",
+    "casos": 5000,
+    "pares": 75000,
+    "particiones": {
+      "entrenamiento": 3953,
+      "validacion": 524,
+      "test": 523
+    },
+    "familias": 256,
+    "familias_cruzadas": 0,
+    "descartes": 0,
+    "validacion_tfidf_1nn": {
+      "precision_15": 0.8993638676844784,
+      "ndcg_15_peso": 0.8260043513276443
+    }
+  }
+}

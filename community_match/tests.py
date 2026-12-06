@@ -8,7 +8,8 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import Client, TestCase, override_settings
 
-from .models import AppState
+from .comunas import LISTA_COMUNAS, leer_lista_comunas
+from .models import AppState, Comuna, DatoComunal, Fuente, Region
 from .services import session_hash
 from .storage import empty_state
 
@@ -113,3 +114,150 @@ class CommunityApiTests(TestCase):
             self.assertEqual(AppState.objects.get(pk=1).data["posts"][0]["id"], "old-post")
             with self.assertRaises(CommandError):
                 call_command("import_legacy_json", source, stdout=StringIO())
+
+
+LISTA_PEQUENA = """# Comunas de prueba
+
+## Región de Arica y Parinacota (2 comunas)
+- Putre
+- Arica
+
+## Región Metropolitana de Santiago (1 comuna)
+- Ñuñoa
+"""
+
+CATALOGO_PEQUENO = """| N° | Área | Nombre de la base o fuente de datos | Organismo | Tipo de acceso | Enlace y verificación |
+|---|---|---|---|---|---|
+| 3 | Población | Censo 2024: microdatos | INE | Abierta | [Página ✓](https://example.invalid/censo) |
+| 10 | Pobreza | **Encuesta Casen** | Desarrollo Social | Abierta | — |
+"""
+
+
+class ComunaTests(TestCase):
+    def crear(self, lista=LISTA_PEQUENA, catalogo=CATALOGO_PEQUENO):
+        with TemporaryDirectory() as directory:
+            comunas, fuentes = Path(directory) / "comunas.md", Path(directory) / "catalogo.md"
+            comunas.write_text(lista, encoding="utf-8")
+            fuentes.write_text(catalogo, encoding="utf-8")
+            salida = StringIO()
+            call_command("crear_perfiles_comunas", comunas=comunas, catalogo=fuentes, stdout=salida)
+            return salida.getvalue()
+
+    def test_crea_perfiles_vacios_y_es_idempotente(self):
+        self.assertIn("nuevas: 2 regiones, 3 comunas, 2 fuentes", self.crear())
+        self.assertEqual(list(Region.objects.values_list("orden", flat=True)), [1, 2])
+        self.assertTrue(all(c.adherida and c.fecha_adhesion and c.codigo_cut == "" for c in Comuna.objects.all()))
+        self.assertEqual(DatoComunal.objects.count(), 0)
+        casen = Fuente.objects.get(numero=10)
+        self.assertEqual((casen.nombre, casen.area, casen.tipo_acceso), ("Encuesta Casen", "Pobreza", "Abierta"))
+        self.assertIn("nuevas: 0 regiones, 0 comunas, 0 fuentes", self.crear())
+        self.assertEqual((Region.objects.count(), Comuna.objects.count(), Fuente.objects.count()), (2, 3, 2))
+
+    def test_lista_incluida_tiene_las_346_comunas(self):
+        regiones = leer_lista_comunas(LISTA_COMUNAS.read_text(encoding="utf-8"))
+        self.assertEqual(len(regiones), 16)
+        self.assertEqual(sum(len(comunas) for _, comunas in regiones), 346)
+        self.assertEqual(regiones[0][0], "Región de Arica y Parinacota")
+
+    def test_cantidad_que_no_coincide_con_el_titulo_da_error(self):
+        with self.assertRaisesMessage(CommandError, "el título dice 2 comunas, pero la lista trae 1"):
+            self.crear(lista="## Región de Prueba (2 comunas)\n- Única\n")
+        self.assertEqual(Comuna.objects.count(), 0)
+
+    def test_api_muestra_solo_adheridas_por_region(self):
+        self.crear()
+        call_command("adhesion_comuna", "putre", stdout=StringIO(), retirar=True)
+        respuesta = self.client.get("/api/comunas")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(respuesta.json(), {"total": 2, "regiones": [
+            {"nombre": "Región de Arica y Parinacota", "comunas": ["Arica"]},
+            {"nombre": "Región Metropolitana de Santiago", "comunas": ["Ñuñoa"]},
+        ]})
+        call_command("adhesion_comuna", "Nunoa", stdout=StringIO(), retirar=True)
+        self.assertEqual(self.client.get("/api/comunas").json()["total"], 1)
+        with self.assertRaises(CommandError):
+            call_command("adhesion_comuna", "Comuna Inexistente", stdout=StringIO())
+
+
+class CargaDatosComunalesTests(TestCase):
+    """Partes del cargador de fuentes que no necesitan red."""
+
+    def setUp(self):
+        call_command("crear_perfiles_comunas", stdout=StringIO())
+
+    def test_indice_encuentra_comunas_por_codigo_nombre_y_alias(self):
+        from .carga.territorio import IndiceComunas, completar_codigos_cut
+
+        resumen = completar_codigos_cut([(13120, "Ñuñoa"), (11201, "Aisén"), (99999, "Comuna Inventada")])
+        self.assertEqual(resumen["nuevos"], 2)
+        self.assertEqual(resumen["sin_asignar"], ["Comuna Inventada (99999)"])
+        completar_codigos_cut([(1, "Ñuñoa")])  # no sobrescribe un código ya cargado
+        indice = IndiceComunas()
+        self.assertEqual(indice.buscar("13120").nombre, "Ñuñoa")
+        self.assertEqual(indice.buscar(13120.0).nombre, "Ñuñoa")
+        self.assertEqual(indice.buscar(nombre="NUNOA").nombre, "Ñuñoa")
+        self.assertEqual(indice.buscar(nombre="Coihaique").nombre, "Coyhaique")
+        self.assertEqual(indice.buscar(nombre="SAN FCO MOSTAZAL").nombre, "Mostazal")
+        self.assertIsNone(indice.buscar(99999, "Comuna Inventada"))
+
+    def test_guardar_deja_un_registro_por_comuna_y_limpia_valores(self):
+        import numpy as np
+
+        from .carga.guardar import Resultado, guardar_resultado
+
+        nunoa = Comuna.objects.get(nombre="Ñuñoa")
+        resultado = Resultado(meta={"fuente": "prueba"})
+        resultado.agregar(nunoa, {"poblacion": np.int64(241467), "vacio": float("nan"), "nada": None,
+                                  "grupos": {"a": np.float64(1.5), "b": float("nan")}})
+        resumen = guardar_resultado(3, resultado)
+        self.assertEqual((resumen["cargadas"], resumen["total"]), (1, 346))
+        dato = DatoComunal.objects.get(fuente__numero=3, comuna=nunoa)
+        self.assertEqual(dato.estado, DatoComunal.Estado.CARGADO)
+        self.assertEqual({k: v for k, v in dato.datos.items() if k != "_meta"}, {"poblacion": 241467, "grupos": {"a": 1.5}})
+        self.assertEqual(DatoComunal.objects.filter(fuente__numero=3, estado=DatoComunal.Estado.NO_DISPONIBLE).count(), 345)
+        guardar_resultado(3, resultado)  # recargar reemplaza, no duplica
+        self.assertEqual(DatoComunal.objects.filter(fuente__numero=3).count(), 346)
+
+    def test_ayudas_de_lectura(self):
+        from .carga.fuentes._comun import es_ruido
+        from .carga.util import numero
+
+        self.assertEqual([numero(v) for v in ("12.345,6", "198.68", "2262", "-", None, float("nan"))],
+                         [12345.6, 198.68, 2262.0, None, None, None])
+        self.assertTrue(all(es_ruido(n) for n in ("Notas: (*)", "(**)", "Total País", "Sin dato Comuna", "-")))
+        self.assertFalse(any(es_ruido(n) for n in ("Ñuñoa", "Totoral", "Pica")))
+
+
+class PruebasVectoresTests(TestCase):
+    """El generador de pruebas de 15 vectores cumple las reglas de Smart Match."""
+
+    def test_generador_respeta_reglas_y_particiones(self):
+        from .ia.pruebas_vectores import generar, leer_vectores, validar
+
+        fuentes = leer_vectores()
+        self.assertGreaterEqual(len(fuentes), 15)
+        casos = generar(300, semilla=7)
+        for caso in casos:
+            validar(caso, fuentes)  # 15 fuentes distintas, claves reales, pesos enteros que suman 100
+        self.assertEqual(len({c["inputs"]["descripcion_proyecto"] for c in casos}), 300)
+        por_split = {}
+        for c in casos:
+            por_split.setdefault(c["metadata"]["split"], set()).add(c["metadata"]["familia"])
+        self.assertFalse(por_split["entrenamiento"] & (por_split.get("validacion", set()) | por_split.get("test", set())))
+        self.assertEqual(generar(20, semilla=7)[0]["inputs"], generar(20, semilla=7)[0]["inputs"])  # reproducible
+
+    def test_validar_rechaza_referencias_invalidas(self):
+        import copy
+
+        from .ia.pruebas_vectores import generar, leer_vectores, validar
+
+        fuentes, caso = leer_vectores(), generar(1, semilla=3)[0]
+        repetida = copy.deepcopy(caso)
+        repetida["outputs"]["vectores"][1]["numero"] = repetida["outputs"]["vectores"][0]["numero"]
+        inventada = copy.deepcopy(caso)
+        inventada["outputs"]["vectores"][0]["clave"] = "indicador_inventado"
+        pesos = copy.deepcopy(caso)
+        pesos["outputs"]["vectores"][0]["peso"] += 1
+        for malo in (repetida, inventada, pesos):
+            with self.assertRaises(ValueError):
+                validar(malo, fuentes)

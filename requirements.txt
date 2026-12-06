@@ -1,3 +1,11 @@
 Django==5.2.20
 psycopg[binary]==3.3.9
 whitenoise==6.12.0
+
+# IA de Smart Match (community_match/ia)
+langchain==1.5.2
+langchain-openai==1.8.7
+pandas==3.1.2
+python-dotenv==1.2.4
+langsmith==0.16.8
+waitress==3.0.2

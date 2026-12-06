@@ -1,0 +1,17 @@
+{
+  "indicadores": {
+    "entrenamiento": 4000,
+    "validacion": 500,
+    "sha256_datos": "5b95e62b9557e956be23107e87f8863fb570a0043b44f726c815ac6a9cb98fd8",
+    "recall_10": 0.6325999999999999,
+    "ndcg": 0.7325869771652833
+  },
+  "planes": {
+    "entrenamiento": 3953,
+    "validacion": 524,
+    "sha256_datos": "815e5f7add83634f4f9e804c5cb8de70b45fdc0b7a0c18e30afe4f836b961120",
+    "precision_15": 0.8493638676844784,
+    "ndcg": 0.8347536983190101,
+    "fuente_clave_sentido_15": 0.42048346055979646
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "experimento": "Inkling-V2-dos-ejemplos-e7f2fab2",
+  "dataset": "a5d39345-5211-46c9-9219-cf8255d363ca",
+  "casos": [
+    {
+      "id": "CLIMA-005",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 1.0,
+        "ndcg_10": 1.0,
+        "error_peso_pp": 5.0
+      }
+    },
+    {
+      "id": "CLIMA-004",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 1.0,
+        "ndcg_10": 1.0,
+        "error_peso_pp": 2.5
+      }
+    }
+  ],
+  "medias": {
+    "validez": 1.0,
+    "recall_10": 1.0,
+    "ndcg_10": 1.0,
+    "error_peso_pp": 3.75
+  }
+}

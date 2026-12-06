@@ -38,13 +38,13 @@
   const opt=(values,selected,all='Todas')=>(all==null?'':'<option value="">'+esc(all)+'</option>')+values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('');
   const styles = document.createElement('style');
   styles.textContent = `
-  .cm-mod{color:#102b3f;font-family:Inter,system-ui,sans-serif;max-width:1500px;margin:auto}.cm-mod *{box-sizing:border-box}.cm-mod h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.055em;line-height:1.12;margin:6px 0 12px;color:#102b3f}.cm-mod h2{font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:0 0 12px}.cm-mod h3{font-size:17px;margin:0 0 8px}.cm-mod p{line-height:1.55;margin:0 0 12px}.cm-mod small,.cm-caption{font-size:13px;color:#506673}.cm-head{margin-bottom:22px}.cm-kicker{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#087578}.cm-demo{display:inline-block;border:1px solid #c7ddd7;border-radius:20px;background:#f0faf5;color:#24634e;font-size:12px;font-weight:650;padding:5px 10px}.cm-card{border:1px solid #d9e2e5;background:white;border-radius:16px;padding:20px;box-shadow:0 4px 16px #102b3f07}.cm-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(255px,.8fr);gap:16px;align-items:start}.cm-grid,.cm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}.cm-mod label{display:grid;gap:5px;align-content:start;font-size:14px;font-weight:650;line-height:1.35;color:#244450}.cm-mod input:not([type=range]),.cm-mod select,.cm-mod textarea{width:100%;padding:10px;border:1px solid #b6c8cd;border-radius:8px;background:white;color:#102b3f;font:inherit;min-height:40px}.cm-mod textarea{resize:vertical}.cm-mod input[type=range]{width:100%;accent-color:#087f8c}.cm-btn,.cm-mod button.cm-pin{cursor:pointer}.cm-btn{border:0;color:white;background:#087b80;padding:10px 15px;border-radius:8px;font:600 14px/1.35 inherit;font-family:inherit;font-weight:650}.cm-btn.secondary{background:#e8f3f1;color:#095959}.cm-mod :focus-visible{outline:3px solid #e0903a;outline-offset:3px}.cm-mod details{margin:12px 0}.cm-mod summary{cursor:pointer;font-weight:650}.cm-gap{margin:16px 0}.cm-kpis>div{padding:13px;background:#eff6f5;border-radius:10px}.cm-kpis b{display:block;font-size:21px;letter-spacing:-.04em}.cm-map{background:#102b3f;color:white;position:relative;border-radius:13px;overflow:hidden}.cm-map svg{display:block;width:100%;height:390px}.cm-map svg [role=button]{cursor:pointer}.cm-maptools{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.cm-maptools button{background:#24495b;color:white;border:1px solid #477080;border-radius:7px;padding:6px 11px;cursor:pointer}.cm-list{display:grid;gap:12px}.cm-flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.cm-score{font-size:26px;color:#087676;font-weight:750}.cm-tag{display:inline-flex;border-radius:25px;background:#e9f4f0;color:#166346;padding:4px 9px;font-size:13px}.cm-mod ul{padding-left:20px}.cm-mod li{margin:5px 0}.cm-note{border-left:3px solid #29b378;padding:8px 12px;background:#edf7f2}.cm-full{grid-column:1/-1}.cm-chart{display:grid;gap:9px}.cm-bar{height:11px;background:#dce7e8;border-radius:5px}.cm-bar i{display:block;height:100%;border-radius:inherit;background:#087f8c}.cm-table{overflow:auto}.cm-mod table{border-collapse:collapse;width:100%;font-size:14px}.cm-mod th,.cm-mod td{padding:8px;text-align:left;border-bottom:1px solid #d8e5e4}.cm-mod svg text{font-family:inherit}.cm-mod .cm-shade{color:#516c77}.cm-mod .cm-warn{color:#853b21}.cm-mod .cm-pill{font-size:13px;font-weight:640;color:#275e68}.cm-mod button:hover{filter:brightness(.94)}@media(max-width:850px){.cm-split{grid-template-columns:1fr}.cm-map svg{height:330px}}@media(max-width:540px){.cm-card{padding:14px}.cm-grid,.cm-kpis{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}}@media(prefers-reduced-motion:reduce){.cm-mod *{scroll-behavior:auto}} `;
+  .cm-mod{color:#102b3f;font-family:Inter,system-ui,sans-serif;max-width:1500px;margin:auto}.cm-mod *{box-sizing:border-box}.cm-mod h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.055em;line-height:1.12;margin:6px 0 12px;color:#102b3f}.cm-mod h2{font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:0 0 12px}.cm-mod h3{font-size:17px;margin:0 0 8px}.cm-mod p{line-height:1.55;margin:0 0 12px}.cm-mod small,.cm-caption{font-size:13px;color:#506673}.cm-head{margin-bottom:22px}.cm-kicker{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#087578}.cm-demo{display:inline-block;border:1px solid #c7ddd7;border-radius:20px;background:#f0faf5;color:#24634e;font-size:12px;font-weight:650;padding:5px 10px}.cm-card{border:1px solid #d9e2e5;background:white;border-radius:16px;padding:20px;box-shadow:0 4px 16px #102b3f07}.cm-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(255px,.8fr);gap:16px;align-items:start}.cm-grid,.cm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}.cm-mod label{display:grid;gap:5px;align-content:start;font-size:14px;font-weight:650;line-height:1.35;color:#244450}.cm-mod input:not([type=range]),.cm-mod select,.cm-mod textarea{width:100%;padding:10px;border:1px solid #b6c8cd;border-radius:8px;background:white;color:#102b3f;font:inherit;min-height:40px}.cm-mod textarea{resize:vertical}.cm-mod input[type=range]{width:100%;accent-color:#087f8c}.cm-btn,.cm-mod button.cm-pin{cursor:pointer}.cm-btn{border:0;color:white;background:#087b80;padding:10px 15px;border-radius:8px;font:600 14px/1.35 inherit;font-family:inherit;font-weight:650}.cm-btn.secondary{background:#e8f3f1;color:#095959}.cm-mod :focus-visible{outline:3px solid #e0903a;outline-offset:3px}.cm-mod details{margin:12px 0}.cm-mod summary{cursor:pointer;font-weight:650}.cm-gap{margin:16px 0}.cm-kpis>div{padding:13px;background:#eff6f5;border-radius:10px}.cm-kpis b{display:block;font-size:21px;letter-spacing:-.04em}.cm-map{background:#102b3f;color:white;position:relative;border-radius:13px;overflow:hidden}.cm-map svg{display:block;width:100%;height:390px}.cm-map svg [role=button]{cursor:pointer}.cm-maptools{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.cm-maptools button{background:#24495b;color:white;border:1px solid #477080;border-radius:7px;padding:6px 11px;cursor:pointer}.cm-list{display:grid;gap:12px}.cm-flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.cm-score{font-size:26px;color:#087676;font-weight:750}.cm-tag{display:inline-flex;border-radius:25px;background:#e9f4f0;color:#166346;padding:4px 9px;font-size:13px}.cm-mod ul{padding-left:20px}.cm-mod li{margin:5px 0}.cm-note{border-left:3px solid #29b378;padding:8px 12px;background:#edf7f2}.cm-full{grid-column:1/-1}.cm-chart{display:grid;gap:9px}.cm-bar{height:11px;background:#dce7e8;border-radius:5px}.cm-bar i{display:block;height:100%;border-radius:inherit;background:#087f8c}.cm-table{overflow:auto}.cm-mod table{border-collapse:collapse;width:100%;font-size:14px}.cm-mod th,.cm-mod td{padding:8px;text-align:left;border-bottom:1px solid #d8e5e4}.cm-mod svg text{font-family:inherit}.cm-mod .cm-shade{color:#516c77}.cm-mod .cm-warn{color:#853b21}.cm-mod .cm-pill{font-size:13px;font-weight:640;color:#275e68}.cm-mod button:hover{filter:brightness(.94)}@media(max-width:850px){.cm-split{grid-template-columns:1fr}.cm-map svg{height:330px}}@media(max-width:540px){.cm-card{padding:14px}.cm-grid,.cm-kpis{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}}.cm-region{border-top:1px solid #d8e5e4;margin:0;padding:10px 0}.cm-region summary{display:flex;justify-content:space-between;gap:8px}.cm-mod ul.cm-cols{columns:4 170px;column-gap:24px;margin:10px 0 0}.cm-cols li{margin:0 0 6px;break-inside:avoid}@media(prefers-reduced-motion:reduce){.cm-mod *{scroll-behavior:auto}} `;
   document.head.append(styles);
   function head(label,title,desc){return '<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">'+label+'</div><h1>'+title+'</h1><p>'+desc+'</p><span class="cm-demo">'+demo+'</span></header>';}
   const field = (title,id,inner) => '<label for="'+id+'">'+title+'<select id="'+id+'">'+inner+'</select></label>';
   const uniq = v => [...new Set(v)].sort((a,b)=>a.localeCompare(b,'es'));
   const $=id=>document.getElementById(id);
-  let explorer={}, matchState={query:'Busco comunas con demanda de residencias para adultos mayores y baja oferta de cuidados.',sector:0,w:[28,24,14,10,8,12,4],region:'',explicit:false};
+  let explorer={};
   function explore(settings={}){
     explorer={region:'',province:'',layer:0,industry:'',target:'',need:'',resource:'',socio:'',selected:settings.comuna||'Valparaíso',zoom:settings.comuna?3:1};
     const e=explorer;
@@ -74,39 +74,127 @@
       if(!p){$('cm-place').innerHTML='<h2>Sin comunas coincidentes</h2><p>Prueba con menos filtros para ampliar la búsqueda.</p><button class="cm-btn" id="cm-clear">Limpiar filtros</button>';$('cm-clear').onclick=()=>explore();return;}
       const s=sectors[p.focus];
       $('cm-place').innerHTML='<div class="cm-kicker">'+esc(p.region)+'</div><h2>'+esc(p.name)+'</h2><p class="cm-caption">Provincia de '+esc(p.province)+' · '+p.lat+'°, '+p.lon+'°</p><div class="cm-kpis"><div><small>'+layers[e.layer]+'</small><b>'+unit(amounts(p)[e.layer],e.layer)+'</b></div><div><small>Proveedores locales</small><b>'+p.vendors+'</b></div></div><h3 class="cm-gap">Necesidades registradas</h3><p>'+p.needs+' registros en la muestra. La principal necesidad ilustrada es '+s[8]+'.</p><h3>Oportunidad identificada</h3><p>'+s[1]+'</p><button class="cm-btn" id="cm-analyze">Evaluar compatibilidad</button>';
-      $('cm-analyze').onclick=()=>{matchState={...matchState,region:p.region,query:'Busco '+s[1],sector:p.focus,explicit:true};match();};
+      $('cm-analyze').onclick=()=>match();
     }draw();
   }
-  const criteria=['Demanda potencial','Brecha de oferta','Accesibilidad','Infraestructura','Servicios habilitantes','Viabilidad económica','Adecuación demográfica'];
-  function assessment(p,sector,weights){
-    if(p.blocked===sector)return {p,status:'Incompatible',reason:sector===4?'El predio demostrativo tiene una restricción de uso incompatible con el proyecto.':'La instalación demostrativa carece de habilitación para uso asistencial.'};
-    if(p.missing===sector)return {p,status:'Datos insuficientes',reason:sector===0?'Falta el catastro indispensable de plazas de cuidado existentes.':'Falta la capacidad de suministro del proveedor.'};
-    const values=[p.demand[sector],100-p.supply[sector],p.access,p.infra,p.services,Math.round((p.access+p.economy+100-p.vuln)/3),sector===0?Math.min(100,p.older*4):sector===3?Math.min(100,p.unemp*8):Math.round((p.economy+p.access)/2)];
-    const total=weights.reduce((a,b)=>a+b,0);
-    return {p,status:'Evaluado',score:Math.round(values.reduce((v,n,i)=>v+n*weights[i],0)/total),values};
+  function resultadoMatch(resultado){
+    const r=resultado.comparacion;
+    const n=v=>esc(cl.format(v));
+    const principales=[...resultado.recomendaciones].sort((a,b)=>b.peso-a.peso||a.puesto-b.puesto).slice(0,5);
+    const pesoTotal=resultado.recomendaciones.reduce((s,f)=>s+f.peso,0);
+    const porcentaje=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1});
+    const etiquetaPeso=resultado.ajuste_manual?'Peso ajustado':'Peso IA';
+    const guia='<section class="cm-card sm-prioridades"><h2>Los cinco vectores más importantes</h2>'+
+      '<p class="cm-caption">Ponderación sobre los '+n(resultado.recomendaciones.length)+' vectores del proyecto.</p><ol>'+
+      principales.map((v,i)=>'<li><div class="sm-linea"><strong>Vector '+n(i+1)+' · '+esc(v.indicador || v.nombre)+'</strong><b>'+
+        porcentaje.format(100*v.peso/pesoTotal)+' %</b></div><p>'+esc(v.por_que)+'</p></li>').join('')+'</ol></section>';
+    function ficha(c){
+      const porNumero=new Map(c.vectores.map(v=>[v.numero,v]));
+      const resumen=principales.map((v,i)=>{
+        const puntos=porNumero.get(v.numero)?.puntaje;
+        return '<div><dt title="'+esc(v.indicador || v.nombre)+'">Vector '+n(i+1)+'</dt><dd>'+
+          (puntos==null?'Sin dato':porcentaje.format(puntos)+'/100')+'</dd></div>';
+      }).join('');
+      const filas=c.evidencia.map(e=>{
+        const url=typeof e.url==='string' && /^https?:\/\//i.test(e.url) ? e.url : '';
+        const fuente=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.nombre)+'</a>':esc(e.nombre);
+        return '<tr><td>'+fuente+'</td><td>'+esc(e.origen??'—')+'</td><td>'+esc(e.descripcion)+'<br><small>'+esc(e.clave)+'</small></td>'+
+          '<td>'+esc(e.periodo??'Sin año')+'</td><td>'+(e.valor==null?'Sin dato':esc(String(e.valor))+' '+esc(e.unidad))+'</td>'+
+          '<td>'+esc(e.sentido)+'</td><td>'+(e.valor==null?'—':n(e.puesto)+' de '+n(e.comparadas))+'</td>'+
+          '<td>'+(e.valor==null?'—':n(e.puntos))+'</td></tr>';
+      }).join('');
+      return '<article class="sm-comuna"><div class="sm-linea"><h3>'+n(c.puesto)+'. '+esc(c.nombre)+'</h3><strong>'+
+        porcentaje.format(c.puntaje)+' % de ajuste</strong></div><dl class="sm-puntos">'+resumen+'</dl>'+
+        '<details><summary>Explicación y datos</summary><p>'+esc(c.region)+' · '+n(c.cobertura)+' % de cobertura</p>'+
+        (c.explicacion?'<p>'+esc(c.explicacion)+'</p>':'')+
+        '<details><summary>Aporte de cada vector a '+esc(c.nombre)+'</summary><div class="cm-table"><table><thead><tr><th>Prioridad</th><th>Vector</th><th>'+etiquetaPeso+' (%)</th><th>Peso aplicado</th><th>Puntaje (0–100)</th><th>Aporte al total (puntos)</th></tr></thead><tbody>'+
+        c.vectores.map(v=>'<tr><td>'+n(v.puesto)+'</td><td>'+esc(v.nombre)+'</td><td>'+n(v.peso)+'</td><td>'+n(v.peso_efectivo)+' %</td><td>'+(v.puntaje==null?'Sin datos comparables':n(v.puntaje))+'</td><td>'+(v.aporte==null?'—':n(v.aporte))+'</td></tr>').join('')+
+        '</tbody></table></div></details>'+
+        '<details><summary>Ver datos de '+esc(c.nombre)+'</summary><div class="cm-table" style="overflow-x:auto"><table><thead><tr>'+
+        ['Fuente','Origen del dato','Indicador','Año o período','Valor observado','Favorece','Puesto en el indicador','Puntos'].map(t=>'<th scope="col">'+t+'</th>').join('')+
+        '</tr></thead><tbody>'+filas+'</tbody></table></div></details></details></article>';
+    }
+    const resultados=r.comunas.length?'<h2>Comunas recomendadas</h2>'+
+      (r.aviso?'<p>'+esc(r.aviso)+'</p>':'')+r.comunas.map(ficha).join('')+
+      '<details><summary>Cómo se calculó el orden</summary><p>Se compararon '+n(r.comparadas)+' comunas con '+n(r.indicadores_utilizados)+' indicadores de '+n(r.fuentes_utilizadas.length)+' fuentes.</p><p>Cada indicador recibe de 0 a 100 puntos según la posición de la comuna en el sentido favorable. El puntaje de un vector es el promedio de sus indicadores comparables. Para calcular el porcentaje final, se multiplica cada puntaje por el peso de la IA y se divide la suma por el total de pesos con datos en esa comuna. La cobertura indica qué proporción ponderada de los indicadores cuenta con evidencia. A igual puntaje se prioriza la cobertura y luego el nombre.</p></details>':
+      '<h2>Sin comunas comparables</h2><p>Los vectores elegidos no aportan valores comunales cargados con una dirección definida y variación suficiente para calcular un ranking.</p>';
+    const lideres=r.lideres.length?'<details class="cm-card cm-gap"><summary>Primer lugar de cada indicador</summary><div class="cm-table" style="overflow-x:auto"><table><thead><tr><th>Fuente e indicador</th><th>Sentido favorable</th><th>Mejor valor</th><th>Comunas en primer lugar</th></tr></thead><tbody>'+
+      r.lideres.map(e=>'<tr><td>N° '+n(e.fuente)+' · '+esc(e.clave)+'</td><td>'+esc(e.sentido)+'</td><td>'+esc(String(e.valor))+' '+esc(e.unidad)+'</td><td>'+esc(e.comunas.join(', '))+'</td></tr>').join('')+'</tbody></table></div></details>':'';
+    const motivos=resultado.recomendaciones.map(f=>'<li><strong>'+esc(f.indicador || f.nombre)+'</strong> · '+etiquetaPeso+' '+n(f.peso)+' %<p>'+esc(f.por_que)+'</p>'+
+      '<small>'+(r.fuentes_utilizadas.includes(f.numero)?'Usada en el cálculo':f.estado==='pendiente_de_carga'?'Pendiente de carga':'Sin indicador puntuable')+'</small>'+
+      (f.indicadores.length?'<ul>'+f.indicadores.map(i=>'<li>'+esc(i.clave)+' ('+esc(i.sentido)+') — '+esc(i.por_que)+'</li>').join('')+'</ul>':'')+'</li>').join('');
+    return (resultado.perfil_resumen?'<p class="cm-card">'+esc(resultado.perfil_resumen)+'</p>':'')+guia+'<section class="cm-card sm-ranking">'+resultados+'</section>'+lideres+'<details class="cm-card cm-gap"><summary>Por qué se eligieron los '+n(resultado.recomendaciones.length)+' vectores</summary><ol>'+motivos+'</ol></details>';
   }
+  const iaState={incluirSantiago:false,regiones:[],prioridad:'',pregunta:'',descripcion:'',resultado:null,error:'',cargando:false};
   function match(){
-    const st=matchState;
-    root().innerHTML=head('Motor de compatibilidad','Smart Match','Describe tu objetivo y compara territorios según sus condiciones para hacerlo viable.')+
-      '<form class="cm-card" id="cm-match-form"><label for="cm-goal">¿Qué objetivo quieres evaluar?<textarea rows="3" id="cm-goal" required maxlength="1200" placeholder="Por ejemplo, busco proveedores de mantenimiento para minería.">'+esc(st.query)+'</textarea></label><div class="cm-grid cm-gap">'+field('Objetivo de análisis','cm-sector',opt(['Detectar desde el texto',...sectors.map(s=>s[0])],st.explicit?sectors[st.sector][0]:'Detectar desde el texto',null))+field('Región','cm-match-region',opt(uniq(places.map(p=>p.region)),st.region,'Todo Chile'))+'</div><details><summary>Ajustar la importancia de los criterios</summary><p class="cm-caption">Cada peso se divide por la suma de los pesos elegidos. Los criterios se evalúan entre 0 y 100.</p><div class="cm-grid">'+criteria.map((c,i)=>'<label>'+c+' <output id="cw'+i+'">'+st.w[i]+'</output><input type="range" min="0" max="100" value="'+st.w[i]+'" id="cm-w'+i+'"></label>').join('')+'</div></details><button class="cm-btn" type="submit">Encontrar coincidencias</button></form><div id="cm-rank" class="cm-gap" aria-live="polite"></div></section>';
-    criteria.forEach((_,i)=>$('cm-w'+i).oninput=ev=>$('cw'+i).textContent=ev.target.value);
-    const run=()=>{
-      st.query=$('cm-goal').value.trim();st.region=$('cm-match-region').value;st.w=criteria.map((_,i)=>+$('cm-w'+i).value);
-      const raw=$('cm-sector').value;st.explicit=raw!=='Detectar desde el texto';
-      const sector=st.explicit?sectors.findIndex(s=>s[0]===raw):sectors.findIndex(s=>s[9].test(fold(st.query)));
-      const list=$('cm-rank');if(!st.query||sector<0||!st.w.some(Boolean)){list.innerHTML='<p class="cm-card cm-warn">'+(!st.query?'Describe tu objetivo.':sector<0?'El texto no identifica un objetivo compatible con el catálogo. Elige un objetivo de análisis para continuar.':'Asigna un peso mayor que cero a algún criterio.')+'</p>';return;}
-      st.sector=sector;const s=sectors[sector],records=places.filter(p=>!st.region||p.region===st.region).map(p=>assessment(p,sector,st.w));
-      const ranked=records.filter(r=>r.status==='Evaluado').sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name));
-      const excluded=records.filter(r=>r.status!=='Evaluado');
-      list.innerHTML='<div class="cm-flex cm-gap"><h2>Compatibilidad territorial</h2><span class="cm-tag">'+s[0]+' · '+ranked.length+' comunas evaluadas</span></div><p class="cm-caption">Afinidad ponderada con el objetivo. La confianza en una decisión real es baja porque los indicadores son sintéticos. El porcentaje describe afinidad, sin estimar la probabilidad de éxito.</p>'+
-        (excluded.length?'<details class="cm-card" open><summary>'+excluded.length+' territorios fuera del ranking</summary><ul>'+excluded.map(r=>'<li><strong>'+r.p.name+' · '+r.status+'</strong><br>'+r.reason+'</li>').join('')+'</ul></details>':'')+
-        '<div class="cm-list">'+ranked.map((r,index)=>{
-          const drivers=r.values.map((v,i)=>({v,i,contribution:v*st.w[i]})).filter(x=>st.w[x.i]>0).sort((a,b)=>b.contribution-a.contribution).slice(0,2);
-          return '<article class="cm-card"><div class="cm-flex"><div><span class="cm-pill">Puesto '+(index+1)+' · '+esc(r.p.region)+'</span><h2>'+r.p.name+'</h2></div><strong class="cm-score">'+r.score+' %</strong></div><p>'+drivers.map(d=>criteria[d.i]+' ('+d.v+'/100)').join(' y ')+'.</p><div class="cm-grid"><div><small>Beneficio económico potencial</small><p>'+s[7]+'.</p></div><div><small>Impacto social esperado</small><p>'+s[6]+'.</p></div></div><details><summary>Factores, evidencia y restricciones</summary><div class="cm-table"><table><thead><tr><th>Criterio</th><th>Valor</th><th>Peso relativo</th></tr></thead><tbody>'+criteria.map((c,i)=>'<tr><td>'+c+'</td><td>'+r.values[i]+'/100</td><td>'+Math.round(100*st.w[i]/st.w.reduce((a,b)=>a+b,0))+' %</td></tr>').join('')+'</tbody></table></div><p>Disponibilidad: 7/7 indicadores de prueba. Confianza para inversión: baja. '+s[6]+' es una hipótesis pendiente de validación local.</p><p><strong>Restricción por verificar.</strong> '+s[5]+'.</p></details><button class="cm-btn secondary cm-see" data-name="'+esc(r.p.name)+'">Explorar oportunidad en el mapa</button></article>';
-        }).join('')+'</div>';
-      list.querySelectorAll('.cm-see').forEach(b=>b.onclick=()=>explore({comuna:b.dataset.name}));
+    const st=iaState;
+    root().innerHTML='<section class="cm-mod"><header class="cm-head"><div class="cm-kicker">Inteligencia artificial</div><h1>Smart Match</h1><p>Describe tu proyecto y su público. Smart Match elige 15 vectores y asigna sus pesos. Verás las cinco comunas con mayor porcentaje de ajuste y los datos que explican su puntaje.</p></header>'+
+      '<form class="cm-card" id="cm-ia-form"><label for="cm-ia-desc">Descripción de tu empresa<textarea rows="7" id="cm-ia-desc" required minlength="30" maxlength="4000" placeholder="Por ejemplo: somos un jardín infantil privado para familias con niños de 0 a 5 años, de ingreso medio, y queremos abrir una sede en una comuna del sur de Chile."></textarea></label>'+
+      '<label><input type="checkbox" id="cm-incluir-santiago"> Incluir comunas de la Región Metropolitana de Santiago</label>'+
+      '<div class="cm-flex cm-gap"><button class="cm-btn" type="submit" id="cm-ia-go">Comparar comunas</button><span class="cm-caption" id="cm-ia-status" aria-live="polite"></span></div></form><div id="cm-ia-out" class="cm-gap" aria-live="polite"></div><section class="cm-card cm-gap" id="cm-comunas" aria-live="polite"></section></section>';
+    $('cm-incluir-santiago').checked=st.incluirSantiago;
+    $('cm-incluir-santiago').onchange=ev=>{st.incluirSantiago=ev.target.checked;st.resultado=null;st.error='';show();comunasAdheridas();};
+    $('cm-ia-desc').value=st.descripcion;
+    const show=()=>{
+      const out=$('cm-ia-out');if(!out)return; // la persona ya salió de esta pantalla
+      $('cm-ia-go').disabled=st.cargando;
+      $('cm-incluir-santiago').disabled=st.cargando;
+      $('cm-ia-status').textContent=st.cargando?'Analizando el proyecto…':'';
+      out.innerHTML=st.error?'<p class="cm-card cm-warn">'+esc(st.error)+'</p>':
+        st.resultado?.aclaracion?'<p class="cm-card">'+esc(st.resultado.aclaracion)+'</p>':st.resultado?resultadoMatch(st.resultado):'';
+      const r=st.resultado;
+      if(!r?.analisis)return;
+      out.insertAdjacentHTML('beforeend','<form id="cm-ajustar" class="cm-card"><h2>Revisar esta comparación</h2>'+
+        '<label>Regiones (selección múltiple)<select id="cm-regiones" multiple>'+r.regiones_disponibles.map(x=>'<option '+(st.regiones.includes(x)?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+
+        '<label>Dar más importancia a un vector<select id="cm-prioridad"><option value="">Pesos originales</option>'+r.recomendaciones.map(f=>'<option value="'+f.numero+'" '+(String(f.numero)===st.prioridad?'selected':'')+'>'+esc(f.indicador||f.nombre)+'</option>').join('')+'</select></label>'+
+        (r.selector_local?'':'<label>Pregunta sobre el resultado<input id="cm-pregunta" maxlength="1000" value="'+esc(st.pregunta)+'"></label>')+
+        '<button class="cm-btn" type="submit">Recalcular con los mismos datos</button><p aria-live="polite" id="cm-ajuste-estado"></p></form>');
+      $('cm-ajustar').onsubmit=async ev=>{
+        ev.preventDefault();if(st.cargando)return;
+        st.regiones=Array.from($('cm-regiones').selectedOptions,o=>o.value);
+        st.prioridad=$('cm-prioridad').value;st.pregunta=($('cm-pregunta')?.value||'').trim();
+        st.cargando=true;$('cm-incluir-santiago').disabled=true;$('cm-ajuste-estado').textContent='Recalculando…';
+        try{
+          st.resultado=await window.cm.api('/ia/ajustar',{method:'POST',body:{analisis:r.analisis,
+            regiones:st.regiones,prioridad:st.prioridad?Number(st.prioridad):null,pregunta:st.pregunta}});
+          st.error='';show();
+        }catch(e){if($('cm-ajuste-estado'))$('cm-ajuste-estado').textContent=e.message;}
+        finally{st.cargando=false;if($('cm-ia-go'))$('cm-ia-go').disabled=false;if($('cm-incluir-santiago'))$('cm-incluir-santiago').disabled=false;}
+      };
     };
-    $('cm-match-form').onsubmit=ev=>{ev.preventDefault();run();};run();
+    $('cm-ia-desc').oninput=ev=>{st.descripcion=ev.target.value;};
+    $('cm-ia-form').onsubmit=async ev=>{
+      ev.preventDefault();if(st.cargando)return;
+      st.descripcion=$('cm-ia-desc').value.trim();st.prioridad='';st.regiones=[];st.pregunta='';st.cargando=true;st.error='';st.resultado=null;show();
+      try{st.resultado=await window.cm.api('/ia/fuentes',{method:'POST',body:{descripcion:st.descripcion,incluir_santiago:st.incluirSantiago}});st.regiones=st.resultado.regiones||[];}
+      catch(e){st.error=e.message||'No se pudo completar el análisis.';}
+      finally{st.cargando=false;show();}
+    };
+    show();comunasAdheridas();
+  }
+  // Comunas adheridas (perfiles de la base local). La lista se pide una vez y se guarda en memoria.
+  const comunasCache=new Map();
+  async function comunasAdheridas(){
+    const titulo='<h2>Comunas adheridas</h2>';
+    if(!$('cm-comunas'))return;
+    const ambito=iaState.incluirSantiago?'todas':'match';
+    if(!comunasCache.has(ambito)){
+      $('cm-comunas').innerHTML=titulo+'<p class="cm-caption">Cargando la lista…</p>';
+      try{comunasCache.set(ambito,await window.cm.api('/comunas?ambito='+ambito));}
+      catch(e){if($('cm-comunas'))$('cm-comunas').innerHTML=titulo+'<p class="cm-warn">'+esc(e.message)+'</p>';return;}
+    }
+    if(ambito!==(iaState.incluirSantiago?'todas':'match'))return;
+    const datos=comunasCache.get(ambito),box=$('cm-comunas');if(!box)return; // la persona ya salió de esta pantalla
+    if(!datos.total){box.innerHTML=titulo+'<p class="cm-caption">Todavía no hay comunas adheridas.</p>';return;}
+    box.innerHTML='<div class="cm-flex">'+titulo+'<span class="cm-tag">'+cl.format(datos.total)+' comunas · '+datos.regiones.length+' regiones</span></div>'+
+      '<label for="cm-com-q">Buscar comuna<input type="search" id="cm-com-q" placeholder="Por ejemplo, Valdivia" autocomplete="off"></label><div id="cm-com-list" class="cm-gap"></div>';
+    const pintar=()=>{
+      const texto=$('cm-com-q').value.trim(),q=fold(texto);
+      const grupos=datos.regiones.map(r=>({...r,visibles:q?r.comunas.filter(c=>fold(c).includes(q)):r.comunas})).filter(r=>r.visibles.length);
+      $('cm-com-list').innerHTML=grupos.length?grupos.map(r=>'<details class="cm-region"'+(q?' open':'')+'><summary><strong>'+esc(r.nombre)+'</strong><span class="cm-pill">'+(q?r.visibles.length+' de ':'')+r.comunas.length+' comunas</span></summary><ul class="cm-cols">'+r.visibles.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></details>').join(''):
+        '<p class="cm-caption">Ninguna comuna coincide con «'+esc(texto)+'».</p>';
+    };
+    $('cm-com-q').oninput=pintar;pintar();
   }
   const economic=[['actual','Costo mensual actual',15000000],['local','Costo mensual de la alternativa local',10500000],['transport','Transporte mensual de la alternativa',850000],['implementation','Implementación inicial',2500000],['transition','Transición inicial',1500000],['capital','Inversión en activos',10000000]];
   const socials=[['people','Beneficiarios potenciales',120],['jobs','Puestos previstos por la organización',0],['vendors','Proveedores locales previstos',3],['access','Personas con acceso potencial al servicio',85],['retained','Gasto mensual previsto con proveedores locales (CLP)',6000000]];

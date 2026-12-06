@@ -1,0 +1,57 @@
+{
+  "experimento": "Inkling-V2-2-ejemplos-382c4476",
+  "dataset": "344d6dbf-ac96-4820-aa67-95a48daf3bdd",
+  "casos": [
+    {
+      "id": "PV-01667",
+      "error": false,
+      "uso": {
+        "segundos": 15.389101599983405,
+        "entrada": 7717,
+        "salida": 5581
+      },
+      "metricas": {
+        "validez": 1,
+        "precision_15": 0.8666666666666667,
+        "ndcg_15_peso": 0.6778810996323383,
+        "indicador_y_sentido_15": 0.3333333333333333
+      }
+    },
+    {
+      "id": "PV-04760",
+      "error": false,
+      "uso": {
+        "segundos": 15.974114400014514,
+        "entrada": 7715,
+        "salida": 4418
+      },
+      "metricas": {
+        "validez": 1,
+        "precision_15": 0.6666666666666666,
+        "ndcg_15_peso": 0.7489535329163058,
+        "indicador_y_sentido_15": 0.2
+      }
+    },
+    {
+      "id": "PV-00443",
+      "error": false,
+      "uso": {
+        "segundos": 35.337378099997295,
+        "entrada": 15526,
+        "salida": 14035
+      },
+      "metricas": {
+        "validez": 1,
+        "precision_15": 0.7333333333333333,
+        "ndcg_15_peso": 0.8754605062641138,
+        "indicador_y_sentido_15": 0.3333333333333333
+      }
+    }
+  ],
+  "medias": {
+    "validez": 1.0,
+    "precision_15": 0.7555555555555555,
+    "ndcg_15_peso": 0.7674317129375859,
+    "indicador_y_sentido_15": 0.2888888888888889
+  }
+}

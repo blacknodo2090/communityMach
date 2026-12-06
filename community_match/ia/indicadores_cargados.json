@@ -1,0 +1,436 @@
+[
+ {
+  "numero": 3,
+  "nombre": "Censo 2024: microdatos de personas, hogares y viviendas",
+  "area": "Población",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "comuna_bajo_umbral",
+   "edad_0_14",
+   "edad_0_4",
+   "edad_15_29",
+   "edad_30_44",
+   "edad_45_64",
+   "edad_65_mas",
+   "edad_promedio",
+   "escolaridad_promedio_25_mas",
+   "hogares",
+   "hombres",
+   "mujeres",
+   "pct_0_14",
+   "pct_65_mas",
+   "pct_con_discapacidad",
+   "pct_departamentos",
+   "pct_hogares_arrendatarios",
+   "pct_hogares_computador",
+   "pct_hogares_internet_fija",
+   "pct_hogares_propietarios",
+   "pct_nacidos_extranjero",
+   "pct_urbano",
+   "pct_viviendas_hacinadas",
+   "personas",
+   "personas_por_hogar",
+   "tasa_desocupacion_pct",
+   "tasa_ocupacion_pct",
+   "viviendas",
+   "viviendas_ocupadas"
+  ],
+  "fuente_detalle": "INE, Censo de Población y Vivienda 2024 (microdatos)",
+  "nota": "Escolaridad promedio de personas de 25 años o más. En comunas «bajo umbral» la fuente protege algunos datos, así que ciertos porcentajes pueden ser menos precisos."
+ },
+ {
+  "numero": 5,
+  "nombre": "Censos históricos de población y vivienda, incluidos 1992, 2002 y 2017",
+  "area": "Población",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "edad_0_14_2017",
+   "edad_65_mas_2017",
+   "hombres_2017",
+   "mujeres_2017",
+   "pct_65_mas_2017",
+   "pct_urbano_2017",
+   "poblacion_2017",
+   "rural_2017",
+   "urbana_2017"
+  ],
+  "fuente_detalle": "INE, Censo 2017, cuadro 1.1 (población por sexo, área y edad simple)",
+  "nota": "Los códigos de comuna de 2017 son anteriores a la región de Ñuble; se cruza por nombre."
+ },
+ {
+  "numero": 6,
+  "nombre": "Estimaciones y proyecciones de población",
+  "area": "Población",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "edad_0_14_2026",
+   "edad_0_4_2026",
+   "edad_15_29_2026",
+   "edad_30_44_2026",
+   "edad_45_64_2026",
+   "edad_65_mas_2026",
+   "edad_80_mas_2026",
+   "hombres_2026",
+   "indice_envejecimiento_2026",
+   "mujeres_2026",
+   "pct_65_mas_2026",
+   "poblacion_2017",
+   "poblacion_2026",
+   "poblacion_2035",
+   "variacion_2017_2026_pct",
+   "variacion_2026_2035_pct"
+  ],
+  "fuente_detalle": "INE, estimaciones y proyecciones 2002-2035, base Censo 2017",
+  "nota": null
+ },
+ {
+  "numero": 10,
+  "nombre": "Encuesta Casen: microdatos y bases comunales/provinciales",
+  "area": "Pobreza y temas sociales",
+  "comunas_con_datos": 335,
+  "indicadores": [
+   "escolaridad_promedio_15_mas",
+   "hogares_encuestados",
+   "ingreso_hogar_promedio_clp",
+   "ingreso_per_capita_promedio_clp",
+   "pct_hogares_quintil_i",
+   "pct_hogares_quintil_v",
+   "pct_isapre",
+   "pct_pobreza_ingresos",
+   "pct_pobreza_multidimensional",
+   "personas_encuestadas",
+   "tasa_desocupacion_pct"
+  ],
+  "fuente_detalle": "MDSF, Casen 2024, expandida con el factor comunal (expc)",
+  "nota": "La Casen no es representativa en todas las comunas: revisa «personas_encuestadas». Para pobreza comunal usa preferentemente la fuente N°19 (estimaciones SAE)."
+ },
+ {
+  "numero": 11,
+  "nombre": "Panel Casen",
+  "area": "Pobreza y temas sociales",
+  "comunas_con_datos": 224,
+  "indicadores": [
+   "edad_promedio",
+   "pct_mujeres",
+   "personas_en_muestra"
+  ],
+  "fuente_detalle": "MDSF, Encuesta Panel Casen 2006, corte transversal",
+  "nota": "Es una muestra para seguir hogares en el tiempo, no representativa por comuna: sirve como referencia de qué comunas tienen hogares en el panel."
+ },
+ {
+  "numero": 19,
+  "nombre": "Estimaciones de pobreza comunal por ingresos y multidimensional",
+  "area": "Pobreza y temas sociales",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "poblacion_estimada_2024",
+   "pobreza_ingresos_limite_inferior_pct",
+   "pobreza_ingresos_limite_superior_pct",
+   "pobreza_ingresos_pct",
+   "pobreza_ingresos_personas",
+   "pobreza_multidimensional_pct",
+   "pobreza_multidimensional_personas",
+   "tipo_estimacion"
+  ],
+  "fuente_detalle": "MDSF, estimaciones comunales (SAE) 2024 basadas en Casen 2024",
+  "nota": "Porcentajes de personas en situación de pobreza; ver límites del intervalo de confianza."
+ },
+ {
+  "numero": 20,
+  "nombre": "Estimaciones de inseguridad alimentaria comunal",
+  "area": "Pobreza y temas sociales",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "inseguridad_alimentaria_pct",
+   "limite_inferior_pct",
+   "limite_superior_pct",
+   "tipo_estimacion"
+  ],
+  "fuente_detalle": "MDSF, estimaciones comunales (SAE) 2024 de inseguridad alimentaria moderada o severa",
+  "nota": null
+ },
+ {
+  "numero": 21,
+  "nombre": "Índice Global de Vulnerabilidad Socioterritorial (IGVUST/SIVUST)",
+  "area": "Pobreza y temas sociales",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "clasificacion",
+   "cuartil_nacional",
+   "cuartil_regional",
+   "hogares_rsh",
+   "poblacion_rsh",
+   "ranking_nacional"
+  ],
+  "fuente_detalle": "MDSF, IGVUST noviembre 2026",
+  "nota": "Ver diccionario de variables del IGVUST para leer los cuartiles."
+ },
+ {
+  "numero": 40,
+  "nombre": "Establecimientos de salud vigentes",
+  "area": "Salud",
+  "comunas_con_datos": 344,
+  "indicadores": [
+   "atencion_primaria",
+   "con_urgencia",
+   "establecimientos",
+   "hospitales_y_clinicas",
+   "por_tipo",
+   "privados",
+   "publicos"
+  ],
+  "fuente_detalle": "MINSAL/DEIS vía datos.gob.cl, corte 2026-12-01",
+  "nota": null
+ },
+ {
+  "numero": 75,
+  "nombre": "Permisos de edificación: viviendas y superficie por comuna",
+  "area": "Vivienda y urbanismo",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "casas_2025",
+   "departamentos_2025",
+   "m2_autorizados_2025",
+   "promedio_viviendas_2021_2025",
+   "viviendas_autorizadas_2025"
+  ],
+  "fuente_detalle": "MINVU con datos INE, permisos de edificación de viviendas",
+  "nota": "2024 y 2025 son cifras provisionales de la fuente."
+ },
+ {
+  "numero": 78,
+  "nombre": "Déficit habitacional cuantitativo y cualitativo censal",
+  "area": "Vivienda y urbanismo",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "hogares_2017",
+   "hogares_2024",
+   "hogares_allegados_2017",
+   "hogares_allegados_2024",
+   "nucleos_allegados_hacinados_2017",
+   "nucleos_allegados_hacinados_2024",
+   "nucleos_allegados_hacinados_dependientes_2017",
+   "nucleos_allegados_hacinados_e_2017",
+   "total_deficit_habitacional_2017",
+   "total_deficit_habitacional_2024",
+   "vivienda_con_hacinamiento_no_2017",
+   "vivienda_con_hacinamiento_no_2024",
+   "viviendas_2017",
+   "viviendas_2024",
+   "viviendas_irrecuperables_2017",
+   "viviendas_irrecuperables_2024"
+  ],
+  "fuente_detalle": "MINVU, déficit habitacional censal 2002-2017-2024 (versión abreviada)",
+  "nota": null
+ },
+ {
+  "numero": 86,
+  "nombre": "Extracto público de transferencias de bienes raíces — F2890",
+  "area": "Vivienda y urbanismo",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "monto_mediano_2025_clp",
+   "monto_promedio_2025_clp",
+   "transferencias_2021_2025",
+   "transferencias_2025",
+   "ultima_inscripcion"
+  ],
+  "fuente_detalle": "SII, extracto público F2890 de transferencias de bienes raíces (corte 2026-12-01)",
+  "nota": "Montos en pesos nominales; año según fecha de inscripción."
+ },
+ {
+  "numero": 107,
+  "nombre": "ARClim: datos climáticos diarios por comuna, índices de amenazas y riesgos",
+  "area": "Clima",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "dias_sobre_30c_por_anio",
+   "precipitacion_anual_mm",
+   "tmax_media_anual_c",
+   "tmax_media_verano_c"
+  ],
+  "fuente_detalle": "ARClim (MMA/CR2), datos diarios de referencia 1979-2018 agregados al polígono comunal",
+  "nota": null
+ },
+ {
+  "numero": 198,
+  "nombre": "Estadísticas de empresas: ventas, trabajadores y remuneraciones",
+  "area": "Economía y empresas",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "empresas",
+   "trabajadores_dependientes",
+   "ventas_anuales_uf"
+  ],
+  "fuente_detalle": "SII, estadísticas de empresas por comuna del domicilio",
+  "nota": "Empresas según comuna de su domicilio tributario; ventas en UF."
+ },
+ {
+  "numero": 212,
+  "nombre": "Sistema Nacional de Información Municipal (SINIM): indicadores comunales",
+  "area": "Municipios y territorio",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "areas_verdes_con_mantencion_m2",
+   "densidad_hab_km2",
+   "gasto_salud_por_inscrito_miles_clp",
+   "ingresos_municipales_miles_clp",
+   "ingresos_propios_permanentes_per_capita_miles_clp",
+   "inscritos_salud_municipal",
+   "matricula_municipal",
+   "patentes_municipales_pagadas_miles_clp",
+   "pct_poblacion_rural",
+   "personas_rsh",
+   "superficie_km2"
+  ],
+  "fuente_detalle": "SUBDERE, SINIM (datos.sinim.gov.cl), una consulta por variable",
+  "nota": "Montos en miles de pesos nominales (M$)."
+ },
+ {
+  "numero": 218,
+  "nombre": "Matriz de Bienestar Humano Territorial",
+  "area": "Municipios y territorio",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "dimension_accesibilidad",
+   "dimension_ambiental",
+   "dimension_seguridad",
+   "dimension_social",
+   "manzanas",
+   "manzanas_por_categoria",
+   "mbht_promedio"
+  ],
+  "fuente_detalle": "SUBDERE, Matriz de Bienestar Humano Territorial (IDE SUBDERE, 2022)",
+  "nota": "Promedio simple de las manzanas de la comuna (índice y dimensiones entre 0 y 1)."
+ },
+ {
+  "numero": 261,
+  "nombre": "Establecimientos de salud de Chile: cobertura georreferenciada, febrero de 2026",
+  "area": "Salud",
+  "comunas_con_datos": 344,
+  "indicadores": [
+   "atencion_primaria",
+   "con_urgencia",
+   "establecimientos",
+   "hospitales_y_clinicas",
+   "por_tipo",
+   "privados",
+   "publicos"
+  ],
+  "fuente_detalle": "MINSAL, capa georreferenciada de establecimientos (Geoportal), febrero 2026",
+  "nota": null
+ },
+ {
+  "numero": 347,
+  "nombre": "Número de afiliados al sistema previsional por comuna (tabla HTML)",
+  "area": "Trabajo y previsión",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "afiliados_sistema_previsional"
+  ],
+  "fuente_detalle": "Superintendencia de Pensiones, afiliados por comuna (último mes publicado)",
+  "nota": "Afiliados según comuna registrada en su AFP; indicador de empleo formal."
+ },
+ {
+  "numero": 350,
+  "nombre": "Cartera anual de beneficiarios ISAPRE a nivel comunal",
+  "area": "Salud",
+  "comunas_con_datos": 346,
+  "indicadores": [
+   "beneficiarios_isapre",
+   "cargas_isapre",
+   "cotizantes_isapre"
+  ],
+  "fuente_detalle": "Superintendencia de Salud, cartera comunal de Isapres, diciembre 2025",
+  "nota": null
+ },
+ {
+  "numero": 358,
+  "nombre": "WorldPop: estructura de edad y sexo de Chile, colección 2015–2030 (100 m; enlace 2025)",
+  "area": "Población",
+  "comunas_con_datos": 343,
+  "indicadores": [
+   "area_km2",
+   "densidad_hab_km2_2025",
+   "edad_0_4_2025",
+   "edad_65_mas_2025",
+   "hombres_2025",
+   "mujeres_2025",
+   "pct_65_mas_2025",
+   "poblacion_2025"
+  ],
+  "fuente_detalle": "WorldPop R2025A, estructura de edad y sexo 2025, 100 m (constrained)",
+  "nota": "Estimación modelada a partir de rásters; puede diferir de las cifras oficiales del INE."
+ },
+ {
+  "numero": 361,
+  "nombre": "Población comunal de Chile 1952–2024: serie histórica armonizada",
+  "area": "Población",
+  "comunas_con_datos": 334,
+  "indicadores": [
+   "poblacion_1952",
+   "poblacion_1970",
+   "poblacion_1982",
+   "poblacion_1992",
+   "poblacion_2002",
+   "poblacion_2017",
+   "poblacion_2024",
+   "variacion_1992_2024_pct",
+   "variacion_2002_2024_pct"
+  ],
+  "fuente_detalle": "Serie armonizada 1952-2024 (Zenodo 12807987)",
+  "nota": null
+ },
+ {
+  "numero": 363,
+  "nombre": "Previsión de salud por comuna y unidad vecinal: personas del RSH afiliadas a FONASA o Isapre según tramo CSE (junio de 2026)",
+  "area": "Salud",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "fonasa_tramo_0_40",
+   "pct_isapre",
+   "personas_rsh_fonasa",
+   "personas_rsh_isapre"
+  ],
+  "fuente_detalle": "MDSF, Registro Social de Hogares, junio 2026",
+  "nota": null
+ },
+ {
+  "numero": 364,
+  "nombre": "Dependencia funcional por comuna y unidad vecinal: personas del RSH con dependencia moderada o postración, por CSE (octubre de 2026)",
+  "area": "Salud",
+  "comunas_con_datos": 336,
+  "indicadores": [
+   "dependencia_en_tramo_0_40",
+   "dependencia_moderada",
+   "dependencia_moderada_o_postradas",
+   "postradas"
+  ],
+  "fuente_detalle": "MDSF, Registro Social de Hogares, octubre 2026",
+  "nota": "Valores pequeños vienen suprimidos por la fuente («Valores entre…») y quedan vacíos."
+ },
+ {
+  "numero": 365,
+  "nombre": "Discapacidad registrada por comuna y unidad vecinal: personas del RSH presentes en el RND, por CSE (diciembre de 2025)",
+  "area": "Salud",
+  "comunas_con_datos": 345,
+  "indicadores": [
+   "en_tramo_0_40",
+   "personas_con_discapacidad_registrada"
+  ],
+  "fuente_detalle": "MDSF, RSH cruzado con el Registro Nacional de Discapacidad, diciembre 2025",
+  "nota": "Valores pequeños vienen suprimidos por la fuente y quedan fuera de la suma."
+ },
+ {
+  "numero": 369,
+  "nombre": "Centros Diurnos del Adulto Mayor: directorio por comuna (2025)",
+  "area": "Salud",
+  "comunas_con_datos": 182,
+  "indicadores": [
+   "centros_diurnos",
+   "por_componente"
+  ],
+  "fuente_detalle": "SENAMA, directorio de Centros Diurnos 2025",
+  "nota": null
+ }
+]

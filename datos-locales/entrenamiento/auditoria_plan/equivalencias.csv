@@ -1,0 +1,147 @@
+﻿id_v2;indicador;estado;fuente;clave;unidad;periodo;nivel;cobertura
+acceso_areas_verdes_siedu;Acceso a áreas verdes según indicador SIEDU;pendiente;;;;;;
+asistencia_escolar;Asistencia escolar promedio;pendiente;;;;;;
+autonomia_ingresos_municipales;Proporción de ingresos propios municipales;pendiente;;;;;;
+capital_res_agregado;Capital declarado de empresas RES por comuna;pendiente;;;;;;
+colegios_municipales;Número de establecimientos educacionales municipales;pendiente;;;;;;
+colegios_por_10k;Establecimientos educacionales por 10.000 habitantes;pendiente;;;;;;
+colegios_total;Establecimientos educacionales por comuna;pendiente;;;;;;
+colegios_vigentes;Número de establecimientos educacionales vigentes;pendiente;;;;;;
+crecimiento_natural_ultimo_anio;Crecimiento natural último año;pendiente;;;;;;
+defunciones_anuales;Defunciones anuales por comuna de residencia;pendiente;;;;;;
+dependencia_fcm;Proporción de ingresos municipales del FCM;pendiente;;;;;;
+empresas_res_recientes;Empresas RES registradas recientemente por comuna;pendiente;;;;;;
+empresas_res_total;Empresas constituidas bajo RES por comuna;pendiente;;;;;;
+fondo_comun_municipal;Ingresos del Fondo Común Municipal;pendiente;;;;;;
+gasto_municipal_percapita;Gasto municipal total por habitante;pendiente;;;;;;
+gastos_municipales;Gastos totales municipales;pendiente;;;;;;
+hogares_total;Número de hogares censados;exacta;3;hogares;hogares;2024;comuna;346
+hospitales_total;Número de establecimientos hospitalarios registrados;parcial;40;hospitales_y_clinicas;establecimientos;2026;comuna;344
+ingresos_municipales;Ingresos totales municipales;pendiente;;;;;;
+ingresos_propios_municipales;Ingresos propios permanentes municipales;pendiente;;;;;;
+matricula_total;Matrícula escolar total;pendiente;;;;;;
+mp10_estacion;MP10 promedio de estaciones por comuna;pendiente;;;;;;
+mp25_comunal;MP2.5 promedio último año del perfil comunal;pendiente;;;;;;
+mujeres_total;Número de mujeres censadas;exacta;3;mujeres;personas;2024;comuna;346
+nacimientos_anuales;Nacimientos anuales por comuna de residencia;exacta;29;nacimientos_2023;nacimientos;2023;comuna;346
+no2_estacion;NO2 promedio de estaciones por comuna;pendiente;;;;;;
+permisos_casas;Casas autorizadas;exacta;75;casas_2025;viviendas;2025;comuna;346
+permisos_departamentos;Departamentos autorizados;exacta;75;departamentos_2025;viviendas;2025;comuna;346
+permisos_por_1000_hab;Unidades autorizadas por 1.000 habitantes;pendiente;;;;;;
+permisos_superficie_m2;Superficie autorizada de edificación en m²;exacta;75;m2_autorizados_2025;m²;2025;comuna;346
+permisos_unidades_total;Unidades autorizadas en permisos de edificación;exacta;75;viviendas_autorizadas_2025;viviendas;2025;comuna;346
+poblacion_0_14;Población de 0 a 14 años;exacta;3;edad_0_14;personas;2024;comuna;346
+poblacion_65_mas;Población de 65 años o más;exacta;3;edad_65_mas;personas;2024;comuna;346
+poblacion_total;Población censada total;exacta;3;personas;personas;2024;comuna;346
+pobreza_ingresos;Tasa de pobreza comunal por ingresos;pendiente;;;;;;
+pobreza_multidimensional;Tasa de pobreza multidimensional comunal;pendiente;;;;;;
+proporcion_0_14;Proporción de población de 0 a 14 años;pendiente;;;;;;
+proporcion_65_mas;Proporción de personas de 65 años o más;pendiente;;;;;;
+proporcion_mujeres;Proporción de mujeres censadas;pendiente;;;;;;
+proporcion_permisos_departamentos;Proporción de departamentos entre unidades autorizadas;pendiente;;;;;;
+razon_hombre_mujer;Razón hombre/mujer;pendiente;;;;;;
+salud_establecimientos_10k;Establecimientos de salud por 10.000 habitantes;pendiente;;;;;;
+salud_establecimientos_total;Cantidad de establecimientos de salud;pendiente;;;;;;
+salud_urgencias_proporcion;Proporción de centros con urgencia;pendiente;;;;;;
+salud_urgencias_total;Establecimientos con servicio de urgencia;pendiente;;;;;;
+src_actividad_agro_censo;Explotaciones agropecuarias del censo;pendiente;;;;;;
+src_actividad_atencion_primaria;Actividad anual de atencion primaria;pendiente;;;;;;
+src_actividad_empresarial_sii;Ventas y trabajadores por empresa;pendiente;;;;;;
+src_afiliados_previsionales;Afiliados al sistema previsional por comuna;pendiente;;;;;;
+src_agentes_culturales;Agentes culturales registrados;pendiente;;;;;;
+src_agrometeorologia_inia;Meteorologia por estacion agroclimatica;pendiente;;;;;;
+src_alojamientos_turisticos;Actividad de alojamientos turisticos;pendiente;;;;;;
+src_alumnos_prioritarios;Proporcion de estudiantes prioritarios;pendiente;;;;;;
+src_amenazas_senapred;Cartografia de amenazas naturales;pendiente;;;;;;
+src_areas_protegidas;Superficie bajo proteccion ambiental;pendiente;;;;;;
+src_aseguramiento_isapre;Beneficiarios de Isapre;pendiente;;;;;;
+src_atenciones_urgencia;Atenciones de urgencia registradas;pendiente;;;;;;
+src_ausentismo_escolar;Inasistencia escolar mensual;pendiente;;;;;;
+src_beneficiarios_fonasa;Poblacion beneficiaria de Fonasa;pendiente;;;;;;
+src_beneficios_cesantia;Prestaciones aceptadas de seguro de cesantia;pendiente;;;;;;
+src_brechas_juventud;Indicadores de juventudes;pendiente;;;;;;
+src_calidad_aire_sinca;Concentracion de contaminantes en estaciones;pendiente;;;;;;
+src_campamentos_registrados;Campamentos catastrados;pendiente;;;;;;
+src_catastro_fruticola;Superficie fruticola productiva;pendiente;;;;;;
+src_caudales_dga;Caudales de estaciones hidrometricas;pendiente;;;;;;
+src_centros_diurnos;Centros diurnos de adultos mayores;pendiente;;;;;;
+src_cobertura_agua_saneamiento;Cobertura de agua y alcantarillado;pendiente;;;;;;
+src_cobertura_vegetal;Cobertura vegetal y uso de suelo;pendiente;;;;;;
+src_compras_publicas;Licitaciones y ordenes de compra;pendiente;;;;;;
+src_cosecha_salmones;Cosecha de salmonidos en centros;pendiente;;;;;;
+src_covid_comunal_historico;Casos de COVID 2020-2023;pendiente;;;;;;
+src_cuencas_dga;Cuenca y subcuenca hidrográfica;pendiente;;;;;;
+src_cuidados_domiciliarios_oferta;Ejecutores de cuidados domiciliarios;pendiente;;;;;;
+src_deficit_habitacional;Hogares en deficit habitacional;pendiente;;;;;;
+src_deficit_urbanismo_siedu;Indicadores de estandar urbano SIEDU;pendiente;;;;;;
+src_delitos_registrados;Casos policiales y denuncias;pendiente;;;;;;
+src_dependencia_encuesta;Prevalencia de dependencia ENDIDE;pendiente;;;;;;
+src_derechos_agua;Derechos de aprovechamiento de aguas;pendiente;;;;;;
+src_desocupacion_ene;Tasa de desocupacion ENE;pendiente;;;;;;
+src_desplazamientos_od;Matriz de viajes origen destino;pendiente;;;;;;
+src_destinatarios_residuos;Instalaciones de tratamiento o destino de residuos;pendiente;;;;;;
+src_divisiones_administrativas;Codigos y poligonos comunales oficiales;pendiente;;;;;;
+src_edad_75_mas;Personas de 75 anos o mas censadas;pendiente;;;;;;
+src_egresos_hospitalarios;Egresos hospitalarios de pacientes;pendiente;;;;;;
+src_ejecucion_gastos;Pagos del presupuesto publico;pendiente;;;;;;
+src_escasez_hidrica;Zonas cubiertas por decretos de escasez;pendiente;;;;;;
+src_generacion_electrica;Capacidad instalada de generacion electrica;pendiente;;;;;;
+src_humedales_urbanos;Poligonos de humedales urbanos;pendiente;;;;;;
+src_incendios_historicos;Registros de incendios forestales;pendiente;;;;;;
+src_incendios_riesgo;Zonas de riesgo de incendios forestales;pendiente;;;;;;
+src_indicadores_sinim;Indicadores sociales y de gestion municipal;pendiente;;;;;;
+src_ingreso_laboral_esi;Ingresos del trabajo segun ESI;pendiente;;;;;;
+src_inseguridad_alimentaria;Inseguridad alimentaria comunal estimada;pendiente;;;;;;
+src_internet_subtel;Conexiones de internet fijo/movil;pendiente;;;;;;
+src_inversiones_subdere;Proyectos de inversion SUBDERE;pendiente;;;;;;
+src_isapres_comuna;Afiliados al sistema Isapre por comuna;pendiente;;;;;;
+src_localidades_aisladas;Localidades territorialmente aisladas;pendiente;;;;;;
+src_matricula_escolar_individual;Matricula escolar oficial;pendiente;;;;;;
+src_matricula_parvularia;Matricula en educacion parvularia;pendiente;;;;;;
+src_matricula_superior;Matricula en educacion superior;pendiente;;;;;;
+src_meteorologia_estaciones;Observaciones meteorologicas por estacion;pendiente;;;;;;
+src_microemprendimientos_eme;Caracteristicas de emprendimientos EME;pendiente;;;;;;
+src_mortalidad_salmones;Mortalidad de centros salmonicultores;pendiente;;;;;;
+src_oferta_farmacias;Farmacias existentes identificadas;pendiente;;;;;;
+src_oferta_transporte_gtfs;Rutas y frecuencias de transporte programado GTFS;pendiente;;;;;;
+src_opticas_registradas;Opticas registradas georreferenciadas;pendiente;;;;;;
+src_parque_vehicular;Vehiculos con permiso de circulacion;pendiente;;;;;;
+src_participacion_cultural;Participacion cultural segun encuesta;pendiente;;;;;;
+src_patentes_comerciales;Patentes comerciales por comuna;pendiente;;;;;;
+src_personal_docente;Cantidad de cargos docentes;pendiente;;;;;;
+src_personas_cuidadoras;Personas cuidadoras registradas por comuna;pendiente;;;;;;
+src_plan_salud_providencia;Indicadores sanitarios en Plan Salud Providencia;pendiente;;;;;;
+src_pobreza_casen;Estimacion de pobreza por encuesta CASEN;pendiente;;;;;;
+src_precios_mayoristas;Precios mayoristas de frutas y hortalizas;pendiente;;;;;;
+src_precipitacion_arclim;Precipitaciones comunales ARClim;parcial;107;precipitacion_anual_mm;mm/año;1979–2018;comuna;345
+src_proyeccion_poblacion;Proyeccion de poblacion futura;pendiente;;;;;;
+src_proyectos_seia;Proyectos sometidos a evaluacion ambiental;pendiente;;;;;;
+src_remuneraciones_costos;Indice de remuneraciones y costos laborales;pendiente;;;;;;
+src_residencia_migratoria;Permisos migratorios aprobados;pendiente;;;;;;
+src_residuos_municipales;Residuos municipales declarados;pendiente;;;;;;
+src_restricciones_uso_suelo;Zonificacion de planes reguladores;pendiente;;;;;;
+src_resultados_simce;Resultados de evaluacion escolar SIMCE;pendiente;;;;;;
+src_riesgo_calor_arclim;Indicadores comunales de riesgo por calor;parcial;107;dias_sobre_30c_por_anio;días/año;1979–2018;comuna;345
+src_rsh_dependencia_comuna;Personas RSH con dependencia moderada o postracion;pendiente;;;;;;
+src_rsh_discapacidad_comuna;Personas RSH con discapacidad registrada;pendiente;;;;;;
+src_rsh_prevision_comuna;Poblacion RSH en FONASA/Isapre por tramo CSE;pendiente;;;;;;
+src_siniestros_georreferenciados;Siniestros de transito georreferenciados;pendiente;;;;;;
+src_tiempo_cuidados;Horas de trabajo no remunerado y cuidados;pendiente;;;;;;
+src_titulados_superior;Titulados en educacion superior;pendiente;;;;;;
+src_trabajo_infantil_est;Trabajo infantil medido por encuesta EANNA;pendiente;;;;;;
+src_trafico_aereo;Pasajeros aereos por terminal;pendiente;;;;;;
+src_transacciones_inmobiliarias;Registro de transferencias de inmuebles;pendiente;;;;;;
+src_tsunami_zonas;Poligonos de inundacion por tsunami;pendiente;;;;;;
+src_ubicacion_centros_salud;Ubicacion de establecimientos sanitarios;pendiente;;;;;;
+src_vacantes_escolares;Postulaciones y vacantes SAE;pendiente;;;;;;
+src_vivienda_social_catastrada;Conjuntos de vivienda social;pendiente;;;;;;
+src_vulnerabilidad_escolar;Indice de vulnerabilidad escolar;pendiente;;;;;;
+src_vulnerabilidad_territorial;Indice global de vulnerabilidad socioterritorial;pendiente;;;;;;
+tamano_medio_hogar;Promedio de personas por hogar;pendiente;;;;;;
+tasa_aprobacion_escolar;Tasa de aprobación escolar;pendiente;;;;;;
+tasa_natalidad_aprox;Nacimientos por 1.000 habitantes;pendiente;;;;;;
+tasa_ocupacion_viviendas;Porcentaje de viviendas particulares ocupadas;pendiente;;;;;;
+tasa_retiro_escolar;Tasa de retiro escolar;pendiente;;;;;;
+viviendas_colectivas;Número de viviendas colectivas;pendiente;;;;;;
+viviendas_ocupadas;Viviendas particulares ocupadas;pendiente;;;;;;
+viviendas_total;Viviendas censadas;pendiente;;;;;;

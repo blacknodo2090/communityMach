@@ -1,0 +1,62 @@
+{
+  "experimento": "Inkling-V2-dos-ejemplos-0a71c40c",
+  "dataset": "cea85e26-0fab-490d-9930-588bc91c0ea5",
+  "casos": [
+    {
+      "id": "CM-0794",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.9,
+        "ndcg_10": 0.8832761899527287,
+        "error_peso_pp": 2.3333333333333335
+      }
+    },
+    {
+      "id": "CM-V2-3325",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.7,
+        "ndcg_10": 0.4705998301172566,
+        "error_peso_pp": 4.8
+      }
+    },
+    {
+      "id": "CM-V2-3457",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.6,
+        "ndcg_10": 0.735441438888214,
+        "error_peso_pp": 4.0
+      }
+    },
+    {
+      "id": "CM-V2-3347",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.8,
+        "ndcg_10": 0.518796238662164,
+        "error_peso_pp": 4.08
+      }
+    },
+    {
+      "id": "CM-V2-3482",
+      "error": false,
+      "metricas": {
+        "validez": 1,
+        "recall_10": 0.7,
+        "ndcg_10": 0.8287311654530706,
+        "error_peso_pp": 3.04
+      }
+    }
+  ],
+  "medias": {
+    "validez": 1.0,
+    "recall_10": 0.74,
+    "ndcg_10": 0.6873689726146868,
+    "error_peso_pp": 3.650666666666667
+  }
+}

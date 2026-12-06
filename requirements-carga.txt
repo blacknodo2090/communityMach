@@ -1,0 +1,11 @@
+# Solo para cargar datos por comuna (manage.py cargar_datos_comunales). La app web no los necesita.
+-r requirements.txt
+truststore>=0.10
+duckdb>=1.1  # lee Parquet (la DLL de pyarrow la bloquea Control de aplicaciones de Windows)
+openpyxl>=3.1
+pyreadstat>=1.2
+rasterio>=1.4
+geopandas>=1.0
+pyogrio>=0.10
+pyxlsb>=1.0
+xlrd>=2.0

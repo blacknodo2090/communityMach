@@ -1,0 +1,14 @@
+{
+  "fecha_utc": "2026-12-06T08:23:25.956256+00:00",
+  "modelo": "openai:inkling-2-mini",
+  "conjunto": "prueba",
+  "estado": "sin_casos_aprobados",
+  "total_conjunto": 20,
+  "aprobados": 0,
+  "omitidos": 20,
+  "errores": 0,
+  "usd_por_millon_entrada": null,
+  "usd_por_millon_salida": null,
+  "metricas": null,
+  "casos": []
+}

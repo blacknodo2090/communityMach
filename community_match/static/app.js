@@ -33,15 +33,99 @@ const cm = window.cm = {
 };
 const header=document.querySelector('#header'),side=document.querySelector('#side'),view=document.querySelector('#view'),footer=document.querySelector('#footer');
 const link=(path,title,cls='')=>'<a class="'+cls+'" href="#'+path+'">'+title+'</a>';
-function landing(){const cards=[['empresa','Empresas','Encuentra proveedores y talento local, compara costos y descubre nuevos mercados.'],['municipalidad','Municipalidades','Identifica brechas de servicios y vincula proyectos comunales con inversión y colaboración.'],['comunidad','Comunidades','Comparte necesidades, capacidades y recursos de tu organización territorial.']];
-view.innerHTML='<section class="hero"><div class="wrap heroInner"><div><div class="kicker"><i></i>Inteligencia territorial · Chile</div><h1>El futuro de los negocios comienza <span>en el territorio.</span></h1><p>Conectamos información territorial, necesidades sociales y objetivos empresariales para descubrir oportunidades que generan valor económico e impacto social positivo.</p><div class="actions">'+link('marketplace','Explorar oportunidades','heroBtn')+link('como','Descubrir cómo funciona','secondary')+'</div></div><figure class="mapScene"><img src="' + document.body.dataset.cover + '" width="1280" height="960" alt="Mapa del Gran Santiago de Chile con sus comunas, vías principales y el río Mapocho"><figcaption class="mapTitle">Mapa ilustrativo</figcaption></figure></div></section><div class="strip"><div class="wrap"><b>Conectamos territorios. Generamos oportunidades.</b><span>Entorno de demostración · Datos sintéticos</span></div></div><section class="section wrap"><span class="caps">Actores del territorio</span><h2>¿Qué busca tu organización?</h2><div class="grid">'+cards.map(([role,title,desc])=>'<article class="card audience"><span class="iconBox">'+icon(role)+'</span><h3>'+title+'</h3><p>'+desc+'</p>'+link('demo/'+role,'Explorar como '+profiles[role].toLowerCase())+'</article>').join('')+'</div></section><section class="steps" id="como"><div class="section wrap"><span class="caps">Cómo funciona</span><h2>De una necesidad a una colaboración</h2><ol>'+['Registra los objetivos, necesidades y capacidades de tu organización.','Explora información económica, social y geográfica del territorio.','Compara la compatibilidad según los criterios de tu búsqueda.','Revisa las evidencias, los riesgos y las estimaciones de cada oportunidad.','Contacta a la organización y da seguimiento a la colaboración.'].map(x=>'<li>'+x+'</li>').join('')+'</ol></div></section><section class="section wrap"><span class="caps">Casos de uso</span><h2>Explora una decisión territorial</h2><div class="grid cases">'+[['match','Minería y proveedores locales'],['match','Residencias para adultos mayores'],['voice','Transporte y movilidad'],['marketplace','Empleo y capacitación'],['explore','Infraestructura comunitaria'],['marketplace','Emprendimientos locales']].map(([r,t])=>link(r,icon(r)+' &nbsp;'+t,'card')).join('')+'</div></section><section class="cta" id="sobre"><div class="section wrap"><span style="color:#86e8b8" class="caps">Sobre nosotros</span><h2>Community Match</h2><p>Descubre cómo tu organización puede generar valor económico mientras transforma su territorio.</p>'+link('match','Encontrar oportunidades','heroBtn')+'</div></section>'}
+function landing(){
+  const cards=[
+    ['empresa','Empresas','Encuentra proveedores y talento local, compara costos y descubre nuevos mercados.'],
+    ['municipalidad','Municipalidades','Identifica brechas de servicios y vincula proyectos comunales con inversión y colaboración.'],
+    ['comunidad','Comunidades','Comparte necesidades, capacidades y recursos de tu organización territorial.'],
+  ];
+  view.innerHTML=`
+    <section class="hero">
+      <div class="wrap heroInner">
+        <div>
+          <div class="kicker"><i></i>Inteligencia territorial · Chile</div>
+          <h1>Encuentra oportunidades <span>en tu territorio</span></h1>
+          <p>Conoce organizaciones y necesidades locales para impulsar proyectos con impacto.</p>
+          <div class="actions">
+            ${link('marketplace','Ver Marketplace','heroBtn')}
+            ${link('como','Descubrir cómo funciona','secondary')}
+          </div>
+          <nav class="heroDemo" aria-label="Perfiles de demostración">
+            <span>Prueba la demo</span>
+            <ul>${Object.entries(profiles).map(([role,name])=>'<li>'+link('demo/'+role,name)+'</li>').join('')}</ul>
+          </nav>
+        </div>
+        <figure class="mapScene">
+          <img src="${document.body.dataset.cover}" width="1280" height="960" alt="Mapa del Gran Santiago de Chile con sus comunas, vías principales y el río Mapocho">
+          <figcaption class="mapTitle">Mapa ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="strip"><div class="wrap"><b>Conectamos territorios. Generamos oportunidades.</b><span>Entorno de demostración · Datos sintéticos</span></div></div>
+    <section class="section wrap">
+      <span class="caps">Actores del territorio</span>
+      <h2>¿Qué busca tu organización?</h2>
+      <div class="grid">${cards.map(([role,title,description])=>`
+        <article class="card audience">
+          <span class="iconBox">${icon(role)}</span>
+          <h3>${title}</h3><p>${description}</p>
+        </article>`).join('')}</div>
+    </section>`+
+  '<section class="steps" id="como"><div class="section wrap"><span class="caps">Cómo funciona</span><h2>De una necesidad a una colaboración</h2><ol>'+['Registra los objetivos, necesidades y capacidades de tu organización.','Explora información económica, social y geográfica del territorio.','Compara la compatibilidad según los criterios de tu búsqueda.','Revisa las evidencias, los riesgos y las estimaciones de cada oportunidad.','Contacta a la organización y da seguimiento a la colaboración.'].map(x=>'<li>'+x+'</li>').join('')+'</ol></div></section><section class="section wrap"><span class="caps">Casos de uso</span><h2>Explora una decisión territorial</h2><div class="grid cases">'+[['match','Minería y proveedores locales'],['match','Residencias para adultos mayores'],['voice','Transporte y movilidad'],['marketplace','Empleo y capacitación'],['explore','Infraestructura comunitaria'],['marketplace','Emprendimientos locales']].map(([r,t])=>link(r,icon(r)+' &nbsp;'+t,'card')).join('')+'</div></section><section class="cta" id="sobre"><div class="section wrap"><span style="color:#86e8b8" class="caps">Sobre nosotros</span><h2>Community Match</h2><p>Descubre cómo tu organización puede generar valor económico mientras transforma su territorio.</p>'+link('match','Encontrar oportunidades','heroBtn')+'</div></section>';
+}
 function auth(mode,role){const register=mode==='register',demo=mode==='demo';view.innerHTML='<section class="auth card"><span class="caps">Acceso a Community Match</span><h1>'+(demo?'Explorar como '+profiles[role]:register?'Registrar organización':'Iniciar sesión')+'</h1>'+(demo?'<p>Usa un perfil de demostración para recorrer el panel, publicar y explorar oportunidades con datos sintéticos.</p>':'<form id="authForm">'+(register?'<label>Nombre de la organización<input name="name" required maxlength="100"></label><label>Perfil<select name="role">'+Object.entries(profiles).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>':'')+'<label>Correo electrónico<input type="email" autocomplete="username" name="email" required></label><label>Contraseña<input type="password" minlength="'+(register?8:1)+'" name="password" autocomplete="'+(register?'new-password':'current-password')+'" required></label><button class="btn">'+(register?'Crear cuenta':'Ingresar')+'</button></form><p style="margin-top:16px">'+link(register?'login':'register',register?'Ya tengo una cuenta':'Registrar una organización')+'</p><hr><h3>Probar con un perfil de demostración</h3>')+'<div class="actions">'+Object.entries(profiles).filter(([k])=>!demo||role===k).map(([k,v])=>'<button class="secondary" data-demo="'+k+'">'+(demo?'Entrar al panel':v)+'</button>').join('')+'</div><p class="msg" role="alert"></p></section>';
 async function enter(path,body){try{const {user}=await cm.api('/'+path,{method:'POST',body});cm.user=user;cm.go('dashboard')}catch(e){view.querySelector('.msg').textContent=e.message}}
 view.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();enter(register?'register':'login',Object.fromEntries(new FormData(e.target)))});view.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>enter('demo',{role:b.dataset.demo}))}
+document.querySelector('.skip').addEventListener('click',event=>{
+  event.preventDefault();
+  view.focus();
+});
+
 let revision=0;
-async function render(){const seq=++revision;const [raw,arg]=decodeURIComponent(location.hash.slice(1)).split('/');const page=raw||'home',app=Object.hasOwn(labels,page);document.body.classList.toggle('app',app);document.title=(labels[page]||'Inteligencia territorial')+' · Community Match';
-header.innerHTML='<div class="bar">'+brand+'<nav aria-label="Navegación principal">'+[['home','Inicio'],['explore','Explorar territorios'],['marketplace','Oportunidades'],['como','Cómo funciona'],['sobre','Sobre nosotros']].map(([k,t])=>link(k,t)).join('')+'</nav><div class="actions">'+link(cm.user?'dashboard':'login',cm.user?'Mi panel':'Iniciar sesión','plain')+link('match','Encontrar oportunidades','btn primaryNav')+'<button aria-expanded="false" aria-label="Abrir menú" class="secondary menuToggle">'+icon('menu')+'</button></div></div>';header.querySelector('button').onclick=e=>{const open=header.firstChild.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)};
-side.innerHTML=app?Object.entries(labels).map(([k,t])=>link(k,icon(k)+t,'sideLink '+(k===page?'active':''))).join('')+(cm.user?'<button id="exit" class="secondary">Cerrar sesión</button>':''):'';side.querySelector('#exit')?.addEventListener('click',async()=>{await cm.api('/logout',{method:'POST',body:{}});cm.user=null;cm.go('home')});
+async function render(){
+  const seq=++revision;
+  let fragment;
+  try {
+    fragment=decodeURIComponent(location.hash.slice(1));
+  } catch {
+    history.replaceState(history.state,'','#home');
+    fragment='home';
+  }
+  const [raw,arg]=fragment.split('/');
+  const page=raw||'home',app=Object.hasOwn(labels,page);
+  document.body.classList.toggle('app',app);
+  document.title=(labels[page]||'Inteligencia territorial')+' · Community Match';
+
+  const compactNav=page!=='match';
+  const accountRoute=cm.user?'dashboard':'login', accountLabel=cm.user?'Mi panel':'Iniciar sesión';
+  const navigation=[['home','Inicio'],['explore','Explorar territorios'],['marketplace','Oportunidades'],['como','Cómo funciona'],['sobre','Sobre nosotros']];
+  header.innerHTML=`<div class="bar${compactNav?' compactNav':''}">
+    ${brand}
+    <nav id="mainNav" aria-label="Navegación principal">
+      ${navigation.map(([route,title])=>link(route,title)).join('')}
+      ${compactNav?link(accountRoute,accountLabel,'compactAccount'):''}
+    </nav>
+    <div class="actions">
+      ${link(accountRoute,accountLabel,'plain')}
+      ${link('match','Encontrar oportunidades','btn primaryNav')}
+      <button aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú" class="secondary menuToggle">${icon('menu')}</button>
+    </div>
+  </div>`;
+  const menuButton=header.querySelector('.menuToggle');
+  menuButton.onclick=event=>{
+    const open=header.firstElementChild.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded',open);
+    if(open && event.detail===0 && compactNav && matchMedia('(max-width: 380px)').matches){
+      header.querySelector('#mainNav a').focus();
+    }
+  };
+  side.innerHTML=app?Object.entries(labels).map(([k,t])=>link(k,icon(k)+t,'sideLink '+(k===page?'active':''))).join('')+(cm.user?'<button id="exit" class="secondary">Cerrar sesión</button>':''):'';
+  side.querySelector('#exit')?.addEventListener('click',async()=>{
+    await cm.api('/logout',{method:'POST',body:{}});
+    cm.user=null;
+    window.market?.resetSavedFilter();
+    cm.go('home');
+  });
 footer.innerHTML='<div class="wrap footerLine">'+brand+'<span>Chile · Plataforma demostrativa</span></div>';window.scrollTo(0,0);
 if(app){const fn=window.modules?.[page]||window.market?.[page];if(fn){try{await fn()}catch(e){if(seq===revision)view.innerHTML='<div class="card" role="alert">'+safe(e.message)+'</div>'}}}else if(['login','register','demo'].includes(page))auth(page,Object.hasOwn(profiles,arg)?arg:'empresa');else{landing();if(['como','sobre'].includes(page))document.getElementById(page)?.scrollIntoView()} }
 window.addEventListener('hashchange',render);cm.api('/session').then(r=>cm.user=r.user).catch(()=>{}).finally(render);
