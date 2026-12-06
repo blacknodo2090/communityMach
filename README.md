@@ -1,5 +1,13 @@
 # Community Match
 
+## Qué busca COMMUNITY-IA
+
+COMMUNITY-IA reúne datos dispersos sobre las comunas de Chile y los consulta por ti. Una empresa o un equipo de investigación describe su proyecto y puede ver en qué comunas respondería mejor a una necesidad local, con los indicadores que explican la recomendación. Así, una oportunidad fuera de Santiago puede hacerse visible para quienes tienen los recursos o el conocimiento para abordarla.
+
+La propuesta para las comunidades es que también puedan aportar evidencia sobre lo que necesitan. Un municipio o una organización local podría compartir cifras que conoce de primera mano y ayudar a que lo encuentren empresas e investigadores que trabajan en ese tema.
+
+**Ejemplo desde el municipio (caso ilustrativo).** Somos un municipio y los clubes nos cuentan que faltan espacios para entrenar. En nuestro registro anual contamos 420 deportistas inscritos y 90 personas en lista de espera para usar la única cancha techada. Queremos compartir esas cifras, junto con la fecha y la fuente. Si una empresa busca dónde abrir un centro deportivo, podría ver tanto la participación como la demanda pendiente en nuestra comuna y contrastarlas con las de otras localidades. Si un equipo de investigación estudia el acceso al deporte, esos mismos datos le darían un punto de partida para conversar con los clubes.
+
 [Guía completa de instalación, respaldo, recuperación y pruebas](MIGRACION.md)
 
 ## Montar la versión con datos en otro PC Windows
