@@ -1,3 +1,7 @@
+# Community Match
+
+[Guía completa de instalación, respaldo, recuperación y pruebas](MIGRACION.md)
+
 ## Montar la versión con datos en otro PC Windows
 
 Instala Git y Python 3.12 de 64 bits con el lanzador `py`. Desde una terminal con acceso al repositorio privado, ejecuta
@@ -12,4 +16,4 @@ Abre http://127.0.0.1:18073/#match y deja la terminal abierta. El primer arranqu
 
 El comparador funciona con el selector local y los modelos incluidos. Las credenciales de Inkling, LangSmith y ngrok se configuran por separado si se usan esos servicios. Para compartir por HTTPS, instala ngrok actualizado y ejecuta `.\Abrir-demo-publica.ps1` desde PowerShell después del primer arranque. Para repetir las cargas originales, puedes restaurar el ZIP de las fuentes de la [versión de migración](https://github.com/blacknodo2090/communityMach/releases/tag/migracion-2026-12-06) en la raíz del clon o usar los comandos de carga del proyecto.
 
-# hackathonudd
+
