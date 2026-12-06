@@ -14,5 +14,6 @@ if not exist ".instancia\app\servir_demo.py" (
   ren "!TMPINST!" ".instancia" || exit /b 1
   endlocal
 )
-echo Community Match: http://127.0.0.1:18073/#match
-"%PY%" ".instancia\app\servir_demo.py" 18073
+if not defined CM_PORT set "CM_PORT=18073"
+echo Community Match: http://127.0.0.1:%CM_PORT%/#match
+"%PY%" ".instancia\app\servir_demo.py" %CM_PORT%
